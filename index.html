@@ -235,7 +235,7 @@ var SYS=[
      return {date:built, dates:dates(h), head:T(st.label||""), meta:["綜合 "+num(d.composite),zone].filter(Boolean).join(" · "), tags:null,
        detail: sec("構面",dt)+sec("象限",qt)+(trs.length?sec("觸發器",'<div class="sk">'+lit+" / "+trs.length+" 個亮燈</div>"):"")};
    }},
- { id:"convergence", name:"主題匯流訊號報", cad:"每週一 15:00", cadence:"weekly",
+ { id:"convergence", name:"主題匯流訊號報", cad:"每週一 16:00", cadence:"weekly",
    site:"https://gundamnboy.github.io/convergence-weekly/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/convergence-weekly/data/index.json");
