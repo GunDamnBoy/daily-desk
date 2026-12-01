@@ -10,7 +10,7 @@
 /* KB 設計系統 v1（2026-12-01，比照「三庫合一晨報」）
    VOICE: 晨間交班單，結論先行，一句一件事
    IDEA: 藥盒標籤——硬邊色塊，綠帶放結論，白底放內容
-   COLOUR: 每站一色（2026-12-01 定）：門面 墨黑 #141414｜投顧知識庫 天藍 #4fb3e8｜每日五圖 橘 #ff7a1a
+   COLOUR: 每站一色（2026-12-01 定）：門面 墨黑 #141414｜頁首晨報 青綠 #2ec4b6｜投顧知識庫 天藍 #4fb3e8｜每日五圖 橘 #ff7a1a
            Podcast 紫 #9b7cf0｜AI 泡沫監控 粉 #ff8fab｜匯流週報 黃 #ffd23f｜外資週摘 翡翠綠 #00a86b
            色塊上一律黑字 #0b0b0b；門面的墨黑色塊上用白字
    TYPE: Noto Sans TC 內文＋Schibsted Grotesk 數字 */
@@ -94,6 +94,31 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 .sk{color:var(--mute);font-size:14px}
 .note{border-top:1.5px solid var(--line);color:var(--mute);font-size:14px;line-height:1.75}
 .note b{color:var(--ink)}
+.s-brief{--sc:#2ec4b6}
+.brief{background:#2ec4b6;color:#0b0b0b;margin-top:16px;padding:clamp(16px,2.5vw,26px);border:1.5px solid #0b0b0b}
+.brief a{color:#0b0b0b}
+.brief.err{border:2px dashed #b3261e}
+.brief .bh{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:12px}
+.brief h1{margin:0 0 10px}
+.bt{display:flex;align-items:baseline;gap:12px}
+.bt b{font-size:48px;line-height:1;font-weight:800}
+.bt span{font-size:14px;font-weight:500}
+.bbar{height:10px;background:rgba(11,11,11,.18);position:relative;margin:10px 0 4px}
+.bbar i{position:absolute;inset:0 auto 0 0;background:#0b0b0b;width:0}
+.bbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0b0b0b;opacity:.45;display:none}
+.bj{background:#fff;color:#0b0b0b;padding:12px 16px 8px}
+.bj .lab2{font-size:13px;color:#5b615e;font-weight:700;margin-bottom:2px}
+.bj ol{list-style:none;margin:0;padding:0}
+.bj li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #e3e7e5;font-size:15px;font-weight:500}
+.bj li:first-child{border-top:0}
+.jc{display:inline-block;font-size:13px;font-weight:800;padding:1px 8px;white-space:nowrap;border:1.5px solid #0b0b0b;color:#0b0b0b;background:#fff}
+.jc.turn{background:#0b0b0b;color:#fff}
+.jc.div{background:#e8e0ff;border-color:#e8e0ff;color:#3f2a96}
+.jc.new{background:#2ec4b6}
+.bgo{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700}
+.vh{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:0 0 10px}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:last-child{grid-column:span 2}}
 @media(max-width:420px){.frow,.dhead{grid-template-columns:6em minmax(0,1fr)}.frow{font-size:13px}}
 </style>
@@ -108,9 +133,21 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
     <span class="sp"></span>
     <button id="rf" type="button">重新整理</button>
   </div>
+  <section class="brief s-brief" id="brief" aria-label="三庫合一晨報">
+    <div class="bh"><span class="name">三庫合一晨報</span><span class="cad">每日 09:00</span><span class="num" id="br-date"></span><span class="chip due" id="br-pill">讀取中</span></div>
+    <div class="bgrid">
+      <div>
+        <h1 id="br-head">正在讀取今天的晨報…</h1>
+        <div class="bt"><b class="num" id="br-tv">—</b><span>市場溫度（0–100）<br><span class="num" id="br-tprev"></span></span></div>
+        <div class="bbar" aria-hidden="true"><i id="br-tbar"></i><u id="br-tmark"></u></div>
+      </div>
+      <div class="bj"><div class="lab2">今天的判斷</div><ol id="br-js"></ol></div>
+    </div>
+    <a class="bgo" href="https://gundamnboy.github.io/morning-brief/" target="_blank" rel="noreferrer">讀晨報全文 →</a>
+  </section>
   <div class="hero">
     <div>
-      <h1 id="verdict">正在讀取六個站的索引…</h1>
+      <h2 class="vh" id="verdict">正在讀取六個站的索引…</h2>
       <p class="lead" id="verdict-sub">只讀各站索引檔，不載當日全文。要讀內文，點卡片進原站。</p>
     </div>
     <div class="fresh" aria-label="近 14 天各站更新紀錄">
@@ -134,6 +171,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 <footer class="band note">
 <div class="wrap">
   <p><b>這一頁怎麼運作。</b>載入時去抓六個站自己的索引檔（advisory／chart／podcast／research 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
+  <p><b>頁首是三庫合一晨報。</b>讀 morning-brief 的 <code>data/index.json</code>，只取標題、市場溫度和五條判斷。晨報每天 09:00 後更新，09:00 前顯示「昨天的」是正常的。</p>
   <p><b>每次抓都加時間戳。</b>GitHub Pages 的 CDN 會回舊檔——2026/8/25 實測：不加時間戳，chart 的索引回 08-21、bubble 回 08-17；加了才拿到真正的 08-24 與 08-25。</p>
   <p><b>抓不到會紅框寫明原因。</b>不靜默留白，因為「沒抓到」跟「那天本來就沒更新」是兩件事。</p>
 </div>
@@ -275,6 +313,45 @@ var SYS=[
 ];
 
 var RES={};
+var BRIEF={id:"brief",name:"三庫合一晨報",cadence:"daily",site:"https://gundamnboy.github.io/morning-brief/"};
+var JST={up:["加強","up"],turn:["轉向","turn"],div:["背離","div"],new:["新增","new"],down:["減弱","down"]};
+var clamp=function(x){x=Number(x);return isNaN(x)?0:Math.max(0,Math.min(100,x));};
+var tv=function(t){return (t&&typeof t==="object")?t.v:t;};
+async function brief(){
+  var box=document.getElementById("brief"), pill=document.getElementById("br-pill");
+  var g=function(id){return document.getElementById(id);};
+  box.classList.remove("err");
+  pill.className="chip due"; pill.textContent="讀取中";
+  try{
+    var d=await J(BRIEF.site+"data/index.json");
+    var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一天");
+    var st=state(BRIEF,e.date);
+    RES.brief={date:e.date,dates:dates(d.days),st:st};
+    pill.className="chip "+st[0]; pill.textContent=st[1];
+    g("br-date").textContent=e.date+(e.weekday?"（"+e.weekday+"）":"");
+    g("br-head").textContent=T(e.headline||"");
+    var v=tv(e.thermo), p=tv(((d.days||[])[1]||{}).thermo);
+    g("br-tv").textContent=(v!=null)?v:"—";
+    g("br-tprev").textContent=(v!=null&&p!=null)?"前一期 "+p+"，"+(v-p>=0?"+":"")+(v-p):"";
+    g("br-tbar").style.width=clamp(v)+"%";
+    if(p!=null){g("br-tmark").style.left=clamp(p)+"%";g("br-tmark").style.display="block";}
+    else g("br-tmark").style.display="none";
+    var js=e.judgments||[];
+    g("br-js").innerHTML=js.length? js.map(function(j,n){var s=JST[j.status]||[j.status,""];
+      return '<li><span class="jc '+E(s[1])+'">'+E(s[0])+"</span><span>"+(n+1)+". "+E(j.short)+"</span></li>";}).join("")
+      : '<li class="sk">這一期沒有判斷</li>';
+  }catch(err){
+    RES.brief={err:true,dates:[]};
+    box.classList.add("err");
+    pill.className="chip bad"; pill.textContent="抓不到";
+    g("br-date").textContent="";
+    g("br-head").textContent="晨報抓不到："+String(err&&err.message||err);
+    g("br-tv").textContent="—"; g("br-tprev").textContent="";
+    g("br-tbar").style.width="0"; g("br-tmark").style.display="none";
+    g("br-js").innerHTML="";
+  }
+  fresh();
+}
 function state(sys,date){
   var g=gap(date,TPE(new Date()));
   if(sys.cadence==="daily"){
@@ -302,13 +379,13 @@ function skeleton(){
 function fresh(){
   var today=TPE(new Date()), start=addDays(today,-13);
   document.getElementById("d0").textContent=start.slice(5).replace("-","/");
-  document.getElementById("fresh").innerHTML=SYS.map(function(s){
+  document.getElementById("fresh").innerHTML=[BRIEF].concat(SYS).map(function(s){
     var r=RES[s.id], have={};
     ((r&&r.dates)||[]).forEach(function(x){have[x]=1;});
     var cells="";
     for(var i=0;i<14;i++){var dd=addDays(start,i);
       cells+='<i class="'+(have[dd]?"on":"")+(i===13?" today":"")+'" title="'+dd+(have[dd]?" 有出刊":" 無")+'"></i>';}
-    return '<div class="frow s-'+s.id+'"><a href="#c-'+s.id+'"><span class="sw"></span>'+E(s.name)+'</a><div class="dots">'+cells+"</div></div>";
+    return '<div class="frow s-'+s.id+'"><a href="'+(s.id==="brief"?"#brief":"#c-"+s.id)+'"><span class="sw"></span>'+E(s.name)+'</a><div class="dots">'+cells+"</div></div>";
   }).join("");
 }
 
@@ -374,6 +451,7 @@ async function one(s){
 function all(){
   document.getElementById("clock").textContent="台北時間 "+CLK(new Date())+" 讀取";
   RES={}; KPI={}; fresh(); kpi(); verdict();
+  brief();
   SYS.forEach(one);
 }
 skeleton(); all();
