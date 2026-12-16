@@ -120,7 +120,10 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 .vh{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:0 0 10px}
 @media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:last-child{grid-column:span 2}}
-@media(max-width:420px){.frow,.dhead{grid-template-columns:6em minmax(0,1fr)}.frow{font-size:13px}}
+/* 手機：站名欄用 rem（不用 em），.frow 13px 與 .dhead 12px 才會同寬對齊。
+   7.2rem≈115px，放得下最長的「主題匯流訊號報」（13px 實測 107px）；14 格圓點仍有約 11px。
+   圓點間距維持 3px：「今天」那格的外框往外凸 3px，間距再縮就會壓到隔壁。 */
+@media(max-width:420px){.frow,.dhead{grid-template-columns:7.2rem minmax(0,1fr);gap:6px}.frow{font-size:13px}}
 </style>
 </head>
 <body>
