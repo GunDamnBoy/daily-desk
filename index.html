@@ -351,7 +351,7 @@ var SYS=[
      var f=function(v){return (v==null||v==="")?"—":Number(v).toFixed(2)+"%";};
      var bad=(d.sources||0)-(d.sources_ok||0);
      var z=function(v){return v==null?"—":(v>=0?"+":"−")+Math.abs(v).toFixed(2);};
-     var tb="<table>"+[["AI 活動指數",z(d.ai)],["非 AI 活動指數",z(d.non)],["CPI 年增率",f(d.cpi)],["截尾平均",f(d.trim)],["黏性物價",f(d.sticky)],["漲價廣度",d.wide==null?"—":Math.round(d.wide)+"%"]].map(function(r){
+     var tb="<table>"+[["AI 活動指數",z(d.ai)],["非 AI 活動指數",z(d.non)],["失業率",f(d.u)],["CPI 年增率",f(d.cpi)],["截尾平均",f(d.trim)],["黏性物價",f(d.sticky)],["漲價廣度",d.wide==null?"—":Math.round(d.wide)+"%"]].map(function(r){
        return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+"</td></tr>";}).join("")+"</table>";
      return {date:d.updated.slice(0,10), dates:dates(d.days), head:T(d.headline||""),
        meta:["景氣 "+(d.growth_month||"—"), "物價 "+(d.month||"—"), bad>0?bad+" 個來源異常":"來源正常"].join(" · "), tags:null,
