@@ -175,7 +175,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 <div class="wrap">
   <p><b>這一頁怎麼運作。</b>載入時去抓八個站自己的索引檔（advisory／chart／podcast／research／equity／fear 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
   <p><b>頁首是三庫合一晨報。</b>讀 morning-brief 的 <code>data/index.json</code>，只取標題、市場溫度和五條判斷。晨報每天 09:00 後更新，09:00 前顯示「昨天的」是正常的。</p>
-  <p><b>恐懼面板只在交易日更新。</b>週一到週五台北 06:45 更新，所以「落後」用交易日算：週末顯示「最新」，交易日早上 06:45 前顯示「前一交易日」，都是正常的。</p>
+  <p><b>恐懼面板只在交易日更新。</b>台北時間週二到週六 06:45 更新（美股收盤後），所以「落後」只算這五天：週日和週一顯示「最新」，更新日早上 06:45 前顯示「前一交易日」，都是正常的。</p>
   <p><b>每次抓都加時間戳。</b>GitHub Pages 的 CDN 會回舊檔——2026/8/25 實測：不加時間戳，chart 的索引回 08-21、bubble 回 08-17；加了才拿到真正的 08-24 與 08-25。</p>
   <p><b>抓不到會紅框寫明原因。</b>不靜默留白，因為「沒抓到」跟「那天本來就沒更新」是兩件事。</p>
 </div>
@@ -329,7 +329,7 @@ var SYS=[
        meta:["美股 "+E(L.us)+" · 日股 "+E(L.jp), (d.updated?"最新報告 "+d.updated:null)].filter(Boolean).join(" · "), tags:null,
        detail: sec("評等分布",ct)+sec("最近一週",rc)+sec("重大事件待重新評估",ev)};
    }},
- { id:"fear", name:"恐懼面板", cad:"交易日 06:45", cadence:"weekday",
+ { id:"fear", name:"恐懼面板", cad:"週二到六 06:45", cadence:"weekday",
    site:"https://gundamnboy.github.io/fear-panel/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/fear-panel/data/index.json");
@@ -338,10 +338,10 @@ var SYS=[
      var f=function(v){return (v==null||v==="")?"—":Number(v).toFixed(1)+"%";};
      var mk=function(n,x){x=x||{};return n+" "+f(x.dd)+(x.stress?"（壓力區）":"");};
      var qt="<table>"+[["台股",e.tw],["美股",e.us]].map(function(r){var x=r[1]||{};
-       return "<tr><td>"+r[0]+'</td><td class="n">'+f(x.dd)+'</td><td class="n">q50 '+f(x.q50)+'</td><td class="n">q10 '+f(x.q10)+"</td></tr>";}).join("")+"</table>";
+       return "<tr><td>"+r[0]+'</td><td class="n">'+f(x.dd)+'</td><td class="n">一半 '+f(x.q50)+'</td><td class="n">一成 '+f(x.q10)+'</td><td class="n">部位 '+(x.risk==null?"—":x.risk)+"</td></tr>";}).join("")+"</table>";
      return {date:d.checked, dates:dates(d.days), head:T(e.headline||""),
        meta:[mk("台股",e.tw),mk("美股",e.us)].join(" · "), tags:e.stress,
-       detail: sec("距一年高點與再跌幅",qt)+sec("怎麼讀",'<div class="sk">q50：20 個交易日內，一半機率最深會再跌超過的幅度。q10：一成機率。只描述下檔，不是買賣訊號。</div>')};
+       detail: sec("今天的變化",(e.alerts||[]).length?'<ul class="list">'+e.alerts.map(function(a){return "<li>"+E(a)+"</li>";}).join("")+"</ul>":'<div class="sk">沒有新的警示。</div>')+sec("距一年高點、再跌幅與等風險部位",qt)+sec("怎麼讀",'<div class="sk">一半、一成：20 個交易日內，有一半或一成機率跌得比這個數字更深。部位：美股放 100 時，震盪比較接近的金額。不是買賣訊號。</div>')};
    }}
 ];
 
@@ -395,7 +395,7 @@ function state(sys,date){
   if(sys.cadence==="weekday"){
     if(g<=0) return ["ok","今天"];
     var bd=0,x=date,k=0;
-    while(x<TPE(new Date())&&k++<60){x=addDays(x,1);var w=new Date(x+"T00:00:00Z").getUTCDay();if(w>0&&w<6)bd++;}
+    while(x<TPE(new Date())&&k++<60){x=addDays(x,1);var w=new Date(x+"T00:00:00Z").getUTCDay();if(w>1)bd++;}
     if(bd<=0) return ["ok","最新"];
     if(bd===1) return ["due","前一交易日"];
     return ["warn","落後 "+bd+" 個交易日"];
