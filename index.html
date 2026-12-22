@@ -11,7 +11,7 @@
    VOICE: 晨間交班單，結論先行，一句一件事
    IDEA: 藥盒標籤——硬邊色塊，綠帶放結論，白底放內容
    COLOUR: 每站一色（2026-12-01 定）：門面 墨黑 #141414｜頁首晨報 青綠 #2ec4b6｜投顧知識庫 天藍 #4fb3e8｜每日五圖 橘 #ff7a1a
-           Podcast 紫 #9b7cf0｜AI 泡沫監控 粉 #ff8fab｜匯流週報 黃 #ffd23f｜外資週摘 翡翠綠 #00a86b｜個股研究 萊姆 #b8e04a｜恐懼面板 警示紅 #e63946
+           Podcast 紫 #9b7cf0｜AI 泡沫監控 粉 #ff8fab｜匯流週報 黃 #ffd23f｜外資週摘 翡翠綠 #00a86b｜個股研究 萊姆 #b8e04a｜恐懼面板 警示紅 #e63946｜台灣景氣儀表 鈷藍 #5b86ff
            色塊上一律黑字 #0b0b0b；門面的墨黑色塊上用白字
    TYPE: Noto Sans TC 內文＋Schibsted Grotesk 數字 */
 :root{color-scheme:light dark;
@@ -27,7 +27,7 @@ a{color:var(--emk)}
 .wrap{max-width:1180px;margin:0 auto}
 .top{background:var(--em);color:var(--emt)}
 .top a{color:var(--emt)}
-.s-advisory{--sc:#4fb3e8}.s-chart{--sc:#ff7a1a}.s-podcast{--sc:#9b7cf0}.s-bubble{--sc:#ff8fab}.s-convergence{--sc:#ffd23f}.s-research{--sc:#00a86b}.s-equity{--sc:#b8e04a}.s-fear{--sc:#e63946}
+.s-advisory{--sc:#4fb3e8}.s-chart{--sc:#ff7a1a}.s-podcast{--sc:#9b7cf0}.s-bubble{--sc:#ff8fab}.s-convergence{--sc:#ffd23f}.s-research{--sc:#00a86b}.s-equity{--sc:#b8e04a}.s-fear{--sc:#e63946}.s-gauge{--sc:#5b86ff}
 .sw{display:inline-block;width:.8em;height:.8em;background:var(--sc);border:1px solid currentColor;margin-right:6px;vertical-align:-1px}
 .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;font-weight:500}
 .meta-row .sp{flex:1}
@@ -150,7 +150,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
   </section>
   <div class="hero">
     <div>
-      <h2 class="vh" id="verdict">正在讀取八個站的索引…</h2>
+      <h2 class="vh" id="verdict">正在讀取九個站的索引…</h2>
       <p class="lead" id="verdict-sub">只讀各站索引檔，不載當日全文。要讀內文，點卡片進原站。</p>
     </div>
     <div class="fresh" aria-label="近 14 天各站更新紀錄">
@@ -165,7 +165,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 
 <main class="band">
 <div class="wrap">
-  <h2>八個站的最新一期</h2>
+  <h2>九個站的最新一期</h2>
   <p class="sub">卡片順序固定。狀態標籤：今天、昨天的、落後 N 天、抓不到。</p>
   <div class="grid" id="grid"></div>
 </div>
@@ -173,7 +173,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 
 <footer class="band note">
 <div class="wrap">
-  <p><b>這一頁怎麼運作。</b>載入時去抓八個站自己的索引檔（advisory／chart／podcast／research／equity／fear 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
+  <p><b>這一頁怎麼運作。</b>載入時去抓九個站自己的索引檔（advisory／chart／podcast／research／equity／fear／gauge 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
   <p><b>頁首是三庫合一晨報。</b>讀 morning-brief 的 <code>data/index.json</code>，只取標題、市場溫度和五條判斷。晨報每天 09:00 後更新，09:00 前顯示「昨天的」是正常的。</p>
   <p><b>恐懼面板只在交易日更新。</b>台北時間週二到週六 06:45 更新（美股收盤後），所以「落後」只算這五天：週日和週一顯示「最新」，更新日早上 06:45 前顯示「前一交易日」，都是正常的。</p>
   <p><b>每次抓都加時間戳。</b>GitHub Pages 的 CDN 會回舊檔——2026/8/25 實測：不加時間戳，chart 的索引回 08-21、bubble 回 08-17；加了才拿到真正的 08-24 與 08-25。</p>
@@ -342,6 +342,19 @@ var SYS=[
      return {date:d.checked, dates:dates(d.days), head:T(e.headline||""),
        meta:[mk("台股",e.tw),mk("美股",e.us)].join(" · "), tags:e.stress,
        detail: sec("今天的變化",(e.alerts||[]).length?'<ul class="list">'+e.alerts.map(function(a){return "<li>"+E(a)+"</li>";}).join("")+"</ul>":'<div class="sk">沒有新的警示。</div>')+sec("距一年高點、再跌幅與等風險部位",qt)+sec("怎麼讀",'<div class="sk">一半、一成：20 個交易日內，有一半或一成機率跌得比這個數字更深。部位：美股放 100 時，震盪比較接近的金額。不是買賣訊號。</div>')};
+   }},
+ { id:"gauge", name:"台灣景氣儀表", cad:"每日 18:20", cadence:"daily",
+   site:"https://gundamnboy.github.io/taiwan-gauge/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/taiwan-gauge/data/index.json");
+     if(!d.updated) throw new Error("索引裡沒有 updated（更新時間）");
+     var f=function(v){return (v==null||v==="")?"—":Number(v).toFixed(2)+"%";};
+     var bad=(d.sources||0)-(d.sources_ok||0);
+     var tb="<table>"+[["CPI 年增率",f(d.cpi)],["截尾平均",f(d.trim)],["黏性物價",f(d.sticky)],["漲價廣度",d.wide==null?"—":Math.round(d.wide)+"%"]].map(function(r){
+       return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+"</td></tr>";}).join("")+"</table>";
+     return {date:d.updated.slice(0,10), dates:dates(d.days), head:T(d.headline||""),
+       meta:["資料月份 "+(d.month||"—"), bad>0?bad+" 個來源異常":"來源正常"].join(" · "), tags:null,
+       detail: sec("重點",'<div class="sk">'+E(d.summary||"")+"</div>")+sec("通膨讀數",tb)};
    }}
 ];
 
@@ -436,7 +449,7 @@ function verdict(){
     if(r.err) bad.push(s.name); else if(r.st[0]==="warn") late.push(s.name+"落後 "+gap(r.date,TPE(new Date()))+" 天"); else ok.push(s.name);});
   var done=ok.length+late.length+bad.length;
   var h=done<n? "已讀到 "+done+" / "+n+" 站…" :
-    (late.length+bad.length===0? "八站都是最新的" : ok.length+" 站正常，"+late.concat(bad.map(function(x){return x+"抓不到";})).join("、"));
+    (late.length+bad.length===0? "九站都是最新的" : ok.length+" 站正常，"+late.concat(bad.map(function(x){return x+"抓不到";})).join("、"));
   var el=document.getElementById("verdict"); el.textContent="";
   if(done===n&&late.length+bad.length>0){
     el.appendChild(document.createTextNode(ok.length+" 站正常"));
