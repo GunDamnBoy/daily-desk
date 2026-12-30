@@ -4,84 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每日門面</title>
+<meta name="theme-color" content="#0a0b34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0b34'/%3E%3Cg fill='none' stroke-width='5'%3E%3Ccircle cx='32' cy='32' r='24' stroke='%23ff8fab'/%3E%3Ccircle cx='32' cy='32' r='15' stroke='%234fb3e8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
 <style>
-/* 門面＝店面。十個站是一條騎樓老街上的十棟樓；天色跟著台北時間。
-   字：招牌與標題 WDXL Lubrifont TC（滑油字，工業招牌的字形），內文 Noto Sans TC
-   色：街景全是素模，只有十個站色有顏色。站色沿用 2026-12-01 定的那一套 */
-:root{--sky0:#36a0f2;--sky1:#b4e3ff;--ink:#071a3c;--base:20vh;--g:clamp(18px,3.4vw,56px);--navy:#0c1a4a;--d:"WDXL Lubrifont TC","Noto Sans TC",sans-serif}
-*{box-sizing:border-box;min-width:0;margin:0}
-body{background:#0c1a4a;color:var(--navy);font:16px/1.7 "Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}h1,h2,h3{font:400 1em/1.1 var(--d)}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-/* 街 */
-.hero{position:relative;height:100svh;min-height:640px;background:linear-gradient(var(--sky0),var(--sky1) 74%);color:var(--ink);overflow:clip;isolation:isolate}
-.view{position:absolute;inset:0}#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scroll{position:absolute;inset:0;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}.scroll::-webkit-scrollbar{display:none}
-.lane{position:relative;height:100%}.lot{position:absolute;bottom:var(--base);display:block;cursor:pointer}.lot b,.vh2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.lot:focus-visible{outline:3px solid var(--ink);outline-offset:0}
-.top{position:absolute;z-index:2;top:0;left:0;right:0;padding:clamp(16px,2.2vw,30px) var(--g) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;pointer-events:none}.top>*{pointer-events:auto}
-.mark{font:400 clamp(24px,2vw,32px)/1.2 var(--d)}.mark small{font:500 14px/1 "Noto Sans TC",sans-serif;margin-left:12px}
-.ops{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:500}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:.25em}button:disabled{opacity:.6;cursor:default}
-.lead{grid-column:1/-1;margin-top:clamp(4px,.8vw,12px);max-width:min(100%,66em);pointer-events:none}.lead a{pointer-events:auto}
-#h1 span{display:block;font-size:clamp(34px,5vw,86px);line-height:1.06;text-wrap:balance}#h1 .h2nd{font:700 clamp(19px,1.75vw,31px)/1.4 "Noto Sans TC",sans-serif;margin-top:.45em}
-.lead p{font-size:14px;font-weight:500;margin-top:10px}
-.foot{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 var(--g) clamp(14px,1.8vw,24px);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,34%);gap:14px clamp(24px,5vw,90px);align-items:end;pointer-events:none}.foot>*{pointer-events:auto}
-.hero:not(.x) .foot{color:var(--road-ink,#071a3c)}.night .hero .foot{color:#fff}
-#cap{min-height:74px;display:flex;flex-direction:column;justify-content:flex-end}.cl{font-size:15px;font-weight:500;max-width:34em}.mb{display:none}
-.cn{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;font-weight:500}.cn b{font:400 24px/1.2 var(--d)}.cn i{width:16px;height:16px}.ch{font-size:16px;font-weight:500;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46em}.go{font-weight:700;margin-top:4px;padding:6px 0}
-.tl{--p:50%}.tl .ck{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:500}.ck b{font:400 26px/1.1 var(--d)}.ck button{padding:4px 0;min-height:32px}
-.track{position:relative;height:44px;margin-top:2px}.track::before{content:"";position:absolute;left:0;right:0;top:25px;height:2px;background:currentColor;opacity:.55}
-.track::after{content:"";position:absolute;left:var(--p);top:13px;width:4px;height:26px;margin-left:-2px;background:currentColor}
-#ticks span{position:absolute;top:4px;margin-left:-5px;display:flex;flex-direction:column-reverse;gap:2px;height:20px;justify-content:flex-start}#ticks i{display:block;width:10px;height:9px;box-shadow:0 0 0 1px rgba(7,26,60,.55)}
-#rg{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.track:focus-within{outline:3px solid currentColor;outline-offset:4px}
+/* 門面＝一天的軌道。一圈是一個站，往下捲就是沿著 24 小時走一圈。
+   標題 Noto Serif TC 900、數字 Bodoni Moda、內文 Noto Sans TC；底色靛藍，顏色只給十個站 */
+:root{--ink0:#0a0b34;--ink1:#1b1e68;--pap:#e6e7fb;--fg:#f0f0ff;--g:clamp(18px,4.2vw,72px);--d:"Noto Serif TC","Songti TC","PMingLiU",serif;--n:"Bodoni Moda","Didot","Noto Serif TC",serif;--b:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--ink0);color:var(--fg);font:400 16px/1.75 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.24em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:var(--d);font-weight:900;letter-spacing:-.045em;text-wrap:balance}
+.num{font-family:var(--n);font-weight:500;letter-spacing:-.035em;line-height:.86;font-variant-numeric:lining-nums tabular-nums;font-optical-sizing:none;font-variation-settings:"opsz" 28}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.stage{position:relative}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--ink0),var(--ink1))}
+.view canvas{display:block;width:100%;height:100%}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,52,.6),rgba(10,11,52,0) 24%,rgba(10,11,52,0) 62%,rgba(10,11,52,.6))}
+.view::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,14,62,.93) 24%,rgba(12,14,62,.72) 38%,rgba(12,14,62,0) 56%);opacity:1;transition:opacity .5s}.view.hero::before{background:radial-gradient(ellipse 62% 56% at 8% 100%,rgba(12,14,62,.94) 40%,rgba(12,14,62,0))}
+.lb{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;height:44px;padding:0 10px 0 22px;margin:-22px 0 0 -2px;white-space:nowrap;font-size:15px;font-weight:700;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;text-shadow:0 0 12px var(--ink0),0 0 4px var(--ink0)}
+.lb small{font-size:13px;font-weight:500;margin-left:8px;opacity:.86}.lb:hover,.lb:focus-visible{text-decoration:underline;text-decoration-thickness:2px}
+.hero .lb{opacity:1;visibility:visible}
+.hr{position:absolute;left:0;top:0;z-index:2;pointer-events:none;font-size:18px;transform-origin:center;opacity:.9}
+.clock{position:absolute;z-index:3;right:var(--g);bottom:clamp(18px,3vw,40px);text-align:right;pointer-events:none}.clock b{display:block;font-size:clamp(64px,8.6vw,150px)}.clock span{display:block;font-size:14px;font-weight:500;margin-top:14px}
+.dial{position:fixed;z-index:8;transition:opacity .3s,visibility .3s;right:calc(var(--g) - 14px);top:50%;transform:translateY(-62%);display:grid}.dial a{display:grid;place-items:center;width:40px;height:26px}.dial i{width:18px;height:4px;background:var(--c);transition:width .3s,height .3s;justify-self:end;margin-right:14px}.dial .on i{width:36px;height:8px}.dial a:hover i{width:30px}
+.dial:not(.show){opacity:0;visibility:hidden}.view:not(.hero) .hr,.core .clock{display:none}
+.steps{position:relative;z-index:3;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.step{min-height:100vh;min-height:100svh;padding:clamp(18px,2.6vw,40px) var(--g) clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:flex-end}.step>*{pointer-events:auto}.step+.step{margin-top:34vh}.site{justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:auto;font-size:15px}.mark{font:900 26px/1 var(--d);letter-spacing:-.04em;white-space:nowrap}.top nav{display:flex;gap:26px;align-items:center}.top nav a,.top button{text-decoration:none;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}.top nav a:hover,.top button:hover{text-decoration:underline}.top button:disabled{opacity:.7;cursor:default}
+h1{font-size:clamp(40px,min(5.6vw,11.5vh),112px);line-height:1.12;margin-left:-.03em;max-width:9.4em}h1 span{display:block}
+.sub{font-size:clamp(16px,1.3vw,20px);line-height:1.65;max-width:31em;margin-top:clamp(12px,1.3vw,20px)}.meta0{font-size:14px;margin-top:10px;max-width:46em;display:flex;flex-wrap:wrap;gap:2px 18px}
+.idx{display:none}
+.panel{width:min(100%,520px)}.panel h2{font-size:clamp(40px,4.9vw,84px);line-height:1.08}.panel h2 a{text-decoration:none}.panel h2 a:hover{text-decoration:underline;text-decoration-thickness:.05em}
+.st{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:15px;font-weight:500;margin-bottom:12px}.st i{width:14px;height:14px;border-radius:50%;background:var(--c)}.st b{font-weight:700}.late .st b{background:#fff;color:var(--ink0);padding:2px 10px}
+.hd{font-size:clamp(17px,1.4vw,21px);font-weight:500;line-height:1.65;margin-top:16px}.mt{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;margin-top:12px}
+.go{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 24px;background:var(--c);color:#0a0b34;font-weight:700;text-decoration:none}.go:hover{background:#fff}
+details{margin-top:12px}summary{cursor:pointer;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.24em;list-style:none}summary::-webkit-details-marker{display:none}
+.bd{max-height:46vh;overflow:auto;padding:14px 16px;background:rgba(10,11,52,.86);font-size:15px;display:grid;gap:20px;overscroll-behavior:contain}.lab{font:900 18px/1.3 var(--d);margin-bottom:6px}.bd table{width:100%;border-collapse:collapse}.bd td{padding:6px 10px 6px 0;border-top:1px solid rgba(240,240,255,.26);vertical-align:top}.bd .n{text-align:right;padding-right:0;padding-left:10px;font-variant-numeric:tabular-nums;font-weight:500}.bd li{padding:7px 0;border-top:1px solid rgba(240,240,255,.26)}.bd li b{margin-right:10px}.chips{display:flex;flex-wrap:wrap;gap:4px 18px}
 /* 判斷 */
-.say{background:var(--navy);color:#fff;padding:clamp(56px,7vw,120px) var(--g)}.say .in{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:48px clamp(32px,7vw,130px);max-width:1680px;margin:auto}
-.say h2,.all h2{font-size:clamp(30px,3.4vw,58px)}#js{list-style:none;padding:0;margin-top:clamp(18px,2vw,32px)}
-#js li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(10px,1.1vw,18px) 0;border-top:1px solid rgba(255,255,255,.35);font:400 clamp(24px,2.9vw,50px)/1.2 var(--d)}#js li:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
-#js em{font:700 15px/1 "Noto Sans TC",sans-serif;white-space:nowrap;padding:8px 12px;background:#fff;color:var(--navy)}#js .down em{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}#js .div em,#js .turn em{background:#ffd23f}
-.th{display:grid;grid-template-columns:34px minmax(0,1fr);gap:22px;align-items:end}.tube{height:clamp(190px,19vw,300px);border:2px solid #fff;position:relative}.tube i{position:absolute;left:4px;right:4px;bottom:4px;max-height:calc(100% - 8px);height:0;background:#fff;transition:height .9s cubic-bezier(.2,.8,.2,1)}
-.th b{display:block;font:400 clamp(110px,13vw,224px)/.78 var(--d);letter-spacing:-.02em}.th h2{font-size:22px;margin-bottom:18px}.th p{font-size:15px;margin-top:20px}
-#kpi{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;margin-top:42px}#kpi dt,#kpi small{font-size:14px}#kpi dd{margin:0;font:400 clamp(24px,2vw,34px)/1.25 var(--d)}#kpi small{color:#c9d2f5}
-/* 色帶 */
-.all{background:var(--navy);color:#fff}.all .hd{padding:0 var(--g) clamp(22px,2.4vw,40px);max-width:calc(1680px + 2*var(--g));margin:auto}
-.b{background:var(--c);color:#071030}.bi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) 178px;gap:12px clamp(24px,4vw,72px);padding:clamp(20px,2vw,34px) var(--g) clamp(22px,2.2vw,38px);max-width:calc(1680px + 2*var(--g));margin:auto;align-items:start}
-.b h3{font-size:clamp(38px,4.7vw,82px);line-height:1;letter-spacing:-.01em}.b h3 a{text-decoration:none}.b h3 a:hover{text-decoration:underline;text-decoration-thickness:.06em}
-.bh{font-size:clamp(18px,1.45vw,23px);font-weight:700;line-height:1.5}.bh.long{font-size:16px;line-height:1.75;font-weight:500}.bm{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;margin-top:8px}
-.bs{font-size:14px;display:grid;gap:2px;justify-items:start}.bs b{font:400 26px/1.1 var(--d)}.dots{display:grid;grid-template-columns:repeat(7,14px);gap:4px;margin-top:10px}.dots i{height:14px;border:1.5px solid #071030}.dots .on{background:#071030}
-details{margin-top:12px}summary{cursor:pointer;font-weight:700;font-size:15px;padding:6px 0;width:max-content;text-decoration:underline;text-underline-offset:.25em;list-style:none}summary::-webkit-details-marker{display:none}
-.bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;padding-top:12px;font-size:15px}.lab{font:400 20px/1.2 var(--d);margin-bottom:8px}.bd table{width:100%;border-collapse:collapse}.bd td{padding:6px 10px 6px 0;border-top:1px solid rgba(7,16,48,.4);vertical-align:top}.bd .n{text-align:right;padding-right:0;padding-left:10px;font-variant-numeric:tabular-nums;font-weight:500}.bd ul{list-style:none;padding:0}.bd li{padding:7px 0;border-top:1px solid rgba(7,16,48,.4)}.bd li b{margin-right:10px}.chips{display:flex;flex-wrap:wrap;gap:4px 18px}
-.late .bs b,.bad .bs b{background:#071030;color:var(--c);padding:6px 10px}.bad{background:repeating-linear-gradient(115deg,var(--c) 0 22px,color-mix(in srgb,var(--c) 78%,#071030) 22px 24px)}
-.end{background:var(--navy);color:#dfe5ff;padding:clamp(48px,5vw,90px) var(--g);font-size:15px}.end .in{max-width:1680px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,5vw,90px)}.end h2{font-size:22px;color:#fff;margin-bottom:8px}
-/* 沒有 WebGL：用招牌排成一列 */
-.nogl #gl{display:none}.nogl .lane{display:flex;align-items:end;gap:6px;padding:0 var(--g) var(--base);min-width:900px}.nogl .lot{position:static;flex:1;height:46vh;background:var(--c);color:#071030;padding:14px}.nogl .lot b{position:static;width:auto;height:auto;clip-path:none;writing-mode:vertical-rl;font:400 34px/1 var(--d)}
-@media(max-width:899px){.foot{grid-template-columns:minmax(0,1fr);gap:4px}#cap{min-height:104px}.mb{display:inline}.say .in{grid-template-columns:minmax(0,1fr)}.bi{grid-template-columns:minmax(0,1fr) auto}.bt{grid-column:1/-1;grid-row:2}.bs{justify-items:end;text-align:right}.bs span{display:none}.dots{grid-template-columns:repeat(7,9px);gap:3px;margin-top:6px}.dots i{height:9px;border-width:1px}.end .in{grid-template-columns:minmax(0,1fr)}.track{height:40px}}
-@media(max-width:899px){.hero{min-height:600px}.mark small{display:none}.cl{font-size:14px}.ch{font-size:15px;-webkit-line-clamp:2}.cn b{font-size:21px}}
-@media(prefers-reduced-motion:reduce){.tube i{transition:none}}
+.think{justify-content:center}.think h2{font-size:clamp(34px,4.2vw,72px);margin-bottom:clamp(14px,1.6vw,26px)}#js li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:clamp(8px,.95vw,15px) 0;border-top:1px solid rgba(240,240,255,.34);font:900 clamp(21px,2.1vw,36px)/1.3 var(--d);letter-spacing:-.03em}#js li:last-child{border-bottom:1px solid rgba(240,240,255,.34)}#js em{font:700 14px/1 var(--b);letter-spacing:0;white-space:nowrap}#js .turn em,#js .div em{color:#ffd23f}#js .new em{color:#8fe0ff}
+.tl{position:absolute;left:0;top:0;z-index:4;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s;color:#0a0b34;white-space:nowrap}.tl b{display:block;font-size:clamp(56px,6.6vw,118px)}.tl span{font-size:14px;font-weight:700;display:block;margin-top:10px}.core .tl{opacity:1}
+/* 淺色尾段 */
+.lt{position:relative;z-index:6;background:var(--pap);color:#14164f;padding:clamp(56px,8vw,140px) var(--g)}.lt h2{font-size:clamp(34px,5vw,84px);line-height:1.1}.lt .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:end}
+#kpi{display:grid;grid-template-columns:1fr 1fr;gap:30px 28px}#kpi dt{font-size:15px;font-weight:500}#kpi dd{font:500 clamp(44px,5vw,84px)/1 var(--n);font-variation-settings:"opsz" 28;letter-spacing:-.035em;margin:8px 0 6px}#kpi dd.t{font:900 clamp(26px,2.7vw,44px)/1.25 var(--d);letter-spacing:-.04em}#kpi small{font-size:14px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,72px);margin-top:clamp(48px,7vw,120px);font-size:15px}.how h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.nogl .view{background:var(--ink0) url(fallback.jpg) center/cover}.nogl .idx{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:0 26px;margin-top:10px}.nogl .idx a{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none}.nogl .idx i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.nogl canvas,.nogl .lb,.nogl .hr,.nogl .tl{display:none!important}
+@media(max-width:899px){.nogl .idx{grid-template-columns:1fr 1fr}.top nav a{display:none}.mark{font-size:23px}.step+.step{margin-top:44vh}
+.hero .lb{opacity:0;visibility:hidden}.hr{display:none}
+.clock{bottom:auto;top:66px;right:var(--g)}.clock b{font-size:62px}.clock span{font-size:13px;margin-top:8px}.hero .clock,.core .clock{display:none}.view::before{display:none}
+.dial{top:auto;bottom:10px;left:var(--g);right:var(--g);transform:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.dial a{width:auto;height:30px}.dial i,.dial .on i,.dial a:hover i{width:100%;margin:0;justify-self:stretch}.dial .on i{height:9px}
+h1{font-size:clamp(33px,9.6vw,60px);max-width:none}.sub{font-size:15px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta0{margin-top:6px}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:12px}.idx a{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;border-top:1px solid rgba(240,240,255,.26);white-space:nowrap}.idx i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}.idx small{margin-left:auto;font-size:13px;font-weight:500}
+.site,.think{justify-content:flex-end;padding-bottom:0}.site .panel,.think .panel{width:auto;margin-inline:calc(var(--g)*-1);padding:70px var(--g) 64px;background:linear-gradient(rgba(14,16,68,0),rgba(14,16,68,.92) 78px)}.panel h2{font-size:42px}.hd.long{font-size:15px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.go{margin-top:14px;min-height:48px}details{margin-top:4px}
+.lt .in,.how{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero" id="top">
-<div class="view" id="view"><canvas id="gl" aria-hidden="true"></canvas><nav class="scroll" id="scroll" aria-label="十個站"><div class="lane" id="lane"></div></nav></div>
-<div class="top"><div class="mark">每日門面<small id="verdict">讀取中</small></div><div class="ops"><span id="read"></span><button id="rf" type="button">重新整理</button></div>
-<div class="lead"><h1 id="h1"><span>正在讀取今天的晨報</span></h1><p><span id="bdate"></span>　<a href="https://gundamnboy.github.io/morning-brief/" target="_blank" rel="noreferrer">讀晨報全文</a></p></div></div>
-<div class="foot"><div id="cap" aria-live="polite"></div>
-<div class="tl"><div class="ck"><b id="ck">—</b><button id="back" type="button" hidden>回到現在</button><span>拖動看各站幾點更新</span></div><div class="track"><div id="ticks"></div><input type="range" id="rg" min="0" max="24" step="0.0833" aria-label="一天中的時間"></div></div></div>
-</header>
 <main>
-<section class="say"><div class="in"><div><h2>今天的判斷</h2><ol id="js"><li><span>讀取中</span></li></ol></div>
-<div><div class="th"><div class="tube" aria-hidden="true"><i id="tfill"></i></div><div><h2>市場溫度</h2><b id="tv">—</b><p id="tnote"></p></div></div><dl id="kpi"></dl></div></div></section>
-<section class="all"><div class="hd"><h2>各站最新一期</h2></div><div id="bands"></div></section>
+<section class="stage" id="top">
+<div class="view hero" id="view"><canvas id="gl" role="img" aria-label="十圈同心軌道，一圈是一個網站。亮點是每天更新的時間，光尾拖到現在。"></canvas>
+<nav id="labels" aria-label="十個站"></nav><div id="hours" aria-hidden="true"></div>
+<div class="tl" id="tl"><div><b class="num" id="tv">—</b><span id="tnote">市場溫度</span></div></div>
+<div class="clock" aria-hidden="true"><b class="num" id="ck">—</b><span id="cks">台北現在時間</span></div></div>
+<div class="steps" id="steps">
+<div class="step" data-k="hero"><header class="top"><span class="mark">每日門面</span><nav><a href="#think">今天的判斷</a><a href="#s-podcast">逐站看</a><a href="#how">怎麼看</a><button id="rf" type="button">重新整理</button></nav></header>
+<h1 id="h1"><span>正在讀取今天的晨報</span></h1><p class="sub" id="sub"></p>
+<p class="meta0"><span id="verdict">讀取中</span><a href="https://gundamnboy.github.io/morning-brief/" target="_blank" rel="noreferrer">讀晨報全文<span id="bdate"></span></a></p>
+<nav class="idx" id="idx" aria-label="十個站的清單"></nav></div>
+<div class="step think" data-k="core" id="think"><div class="panel"><h2>今天的判斷</h2><ol id="js"><li><span>讀取中</span></li></ol></div></div>
+</div>
+</section>
+<nav class="dial" id="dial" aria-label="跳到各站"></nav>
+<section class="lt" id="how"><div class="in"><h2>AI 泡沫，<br>走到哪裡。</h2><dl id="kpi"></dl></div>
+<div class="how"><div><h3>怎麼看這張圖</h3><p>一圈是一個站，轉一圈是 24 小時，正上方是零點。白點是平常更新的時間，光尾從那時拖到現在。每圈有 14 條細線，代表近 14 天，亮的那天有更新，最外面那條是今天。</p></div>
+<div><h3>什麼時候算落後</h3><p>每天更新的站，超過一天沒有新資料才算落後。恐懼面板在週二到週六早上更新，週日和週一不算。週更的站超過十天才算。</p></div>
+<div><h3>資料從哪裡來</h3><p>開啟時讀各站自己的索引檔。<span id="read"></span>想看原本的卡片版，<a href="classic.html">開舊版門面</a>，資料相同。</p></div></div></section>
 </main>
-<footer class="end"><div class="in">
-<div><h2>怎麼看這條街</h2><p>窗戶從左上往右下數，右下角有框的那扇是今天。週更的站一週亮一扇，屬於正常。鐵捲門全開代表是最新一期，開一半代表還是昨天的，關上代表落後或抓不到。</p></div>
-<div><h2>資料從哪裡來</h2><p>開啟時讀各站自己的索引檔，不載全文。晨報每天 9 點後更新。恐懼面板在週二到週六早上 6:45 更新，週日和週一不算落後。</p></div>
-<div><h2>舊版</h2><p>原本的卡片版還在，資料相同。<a href="classic.html">開舊版門面</a></p></div>
-</div></footer>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=5"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="street.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="orbit.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
