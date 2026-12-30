@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日門面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* KB 設計系統 v1（2026-12-01，比照「三庫合一晨報」）
+   VOICE: 晨間交班單，結論先行，一句一件事
+   IDEA: 藥盒標籤——硬邊色塊，綠帶放結論，白底放內容
+   COLOUR: 每站一色（2026-12-01 定）：門面 墨黑 #141414｜頁首晨報 青綠 #2ec4b6｜投顧知識庫 天藍 #4fb3e8｜每日五圖 橘 #ff7a1a
+           Podcast 紫 #9b7cf0｜AI 泡沫監控 粉 #ff8fab｜匯流週報 黃 #ffd23f｜外資週摘 翡翠綠 #00a86b｜個股研究 萊姆 #b8e04a｜恐懼面板 警示紅 #e63946｜台灣景氣儀表 鈷藍 #5b86ff｜海天線 淡紫 #cfc4ea
+           色塊上一律黑字 #0b0b0b；門面的墨黑色塊上用白字
+   TYPE: Noto Sans TC 內文＋Schibsted Grotesk 數字 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#5b615e,#9fb3a9);
+--em:#141414;--emt:#ffffff;--warnc:light-dark(#b3261e,#ff9b8f);--emk:light-dark(#00754a,#4fd39f);--pk:light-dark(#ffd6e0,#4a1f2b);--pkk:light-dark(#8a1c3c,#ffc2d1);
+--line:light-dark(#d9dedb,#1f3a2d);--card:light-dark(#ffffff,#082018);--soft:light-dark(#f3f6f4,#0a2a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.num{font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--emk)}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--em);color:var(--emt)}
+.top a{color:var(--emt)}
+.s-advisory{--sc:#4fb3e8}.s-chart{--sc:#ff7a1a}.s-podcast{--sc:#9b7cf0}.s-bubble{--sc:#ff8fab}.s-convergence{--sc:#ffd23f}.s-research{--sc:#00a86b}.s-equity{--sc:#b8e04a}.s-fear{--sc:#e63946}.s-gauge{--sc:#5b86ff}.s-horizon{--sc:#cfc4ea}
+.sw{display:inline-block;width:.8em;height:.8em;background:var(--sc);border:1px solid currentColor;margin-right:6px;vertical-align:-1px}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;font-weight:500}
+.meta-row .sp{flex:1}
+button{font:inherit;font-size:14px;font-weight:700;color:#fff;background:transparent;border:1.5px solid #fff;padding:8px 14px;min-height:40px;cursor:pointer}
+button:hover{background:#fff;color:#141414}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 12px;font-weight:900;text-wrap:balance}
+.lead{margin:0;font-size:15px;max-width:52ch}
+.fresh{background:#fff;color:#0b0b0b;padding:14px 16px 10px}
+.fresh .cap{font-size:13px;color:#5b615e;margin-top:6px}
+.frow{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:8px;padding:5px 0;border-top:1px solid #e3e7e5;font-size:14px}
+.frow:first-of-type{border-top:0}
+.frow a{color:#0b0b0b;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.dots i{display:block;aspect-ratio:1;max-width:16px;border-radius:50%;border:1.5px solid #0b0b0b}
+.dots i.on{background:var(--sc)}
+.dots i.today{outline:2px solid #0b0b0b;outline-offset:1px}
+.dhead{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;font-size:12px;color:#5b615e}
+.dhead div:last-child{display:flex;justify-content:space-between}
+.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.28);margin-top:22px;border:1px solid rgba(255,255,255,.28)}
+.kpi div{background:var(--em);padding:10px 12px}
+.kpi small{display:block;font-size:13px;font-weight:500}
+.kpi b{font-size:22px;white-space:nowrap}
+.kpi em{display:block;font-style:normal;font-size:13px}
+h2{font-size:24px;line-height:1.25;margin:0 0 6px;font-weight:900}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{border:1.5px solid var(--ink);background:var(--card);display:flex;flex-direction:column}
+.card.warn{border-color:var(--warnc);border-style:dashed}
+.card.err{border-color:var(--warnc);border-style:dashed}
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--sc);color:#0b0b0b}
+.name{font-weight:900;font-size:18px}
+.cad{font-size:13px;color:#0b0b0b;white-space:nowrap}
+.chip{margin-left:auto;font-size:13px;font-weight:700;padding:2px 9px;white-space:nowrap;border:1.5px solid currentColor}
+.chip.ok{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
+.chip.due{color:#0b0b0b;background:rgba(255,255,255,.55)}
+.chip.warn{background:#fff;color:#b3261e;border-color:#b3261e}
+.chip.bad{background:#b3261e;color:#fff;border-color:#b3261e}
+.cb{padding:12px 16px 14px;flex:1;display:flex;flex-direction:column;gap:8px}
+.head{font-size:16px;font-weight:700;line-height:1.5}
+.meta{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--soft);padding:1px 8px;font-size:13px}
+details{border-top:1.5px solid var(--line);margin-top:4px}
+summary{cursor:pointer;color:var(--ink);font-size:14px;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";margin-right:6px}
+details[open] summary::before{content:"－"}
+.body{display:flex;flex-direction:column;gap:12px;padding-bottom:6px;font-size:14px}
+.lab{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:4px 0;vertical-align:top;border-top:1px solid var(--line)}
+tr:first-child td{border-top:0}
+td.n{text-align:right;font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:10px}
+.up{color:light-dark(#b3261e,#ff9b8f)}.down{color:var(--emk)}
+ul.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.list li{font-size:14px;line-height:1.55}
+ul.list b{display:block;font-size:13px;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1.5px solid var(--line);padding:10px 16px;font-size:14px}
+.go{font-weight:700;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.go:hover{text-decoration:underline}
+.err-msg{color:var(--pkk);font-size:14px;word-break:break-word}
+.sk{color:var(--mute);font-size:14px}
+.note{border-top:1.5px solid var(--line);color:var(--mute);font-size:14px;line-height:1.75}
+.note b{color:var(--ink)}
+.s-brief{--sc:#2ec4b6}
+.brief{background:#2ec4b6;color:#0b0b0b;margin-top:16px;padding:clamp(16px,2.5vw,26px);border:1.5px solid #0b0b0b}
+.brief a{color:#0b0b0b}
+.brief.err{border:2px dashed #b3261e}
+.brief .bh{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:12px}
+.brief h1{margin:0 0 10px}
+.bt{display:flex;align-items:baseline;gap:12px}
+.bt b{font-size:48px;line-height:1;font-weight:800}
+.bt span{font-size:14px;font-weight:500}
+.bbar{height:10px;background:rgba(11,11,11,.18);position:relative;margin:10px 0 4px}
+.bbar i{position:absolute;inset:0 auto 0 0;background:#0b0b0b;width:0}
+.bbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0b0b0b;opacity:.45;display:none}
+.bj{background:#fff;color:#0b0b0b;padding:12px 16px 8px}
+.bj .lab2{font-size:13px;color:#5b615e;font-weight:700;margin-bottom:2px}
+.bj ol{list-style:none;margin:0;padding:0}
+.bj li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #e3e7e5;font-size:15px;font-weight:500}
+.bj li:first-child{border-top:0}
+.jc{display:inline-block;font-size:13px;font-weight:800;padding:1px 8px;white-space:nowrap;border:1.5px solid #0b0b0b;color:#0b0b0b;background:#fff}
+.jc.turn{background:#0b0b0b;color:#fff}
+.jc.div{background:#e8e0ff;border-color:#e8e0ff;color:#3f2a96}
+.jc.new{background:#2ec4b6}
+.bgo{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700}
+.vh{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:0 0 10px}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:last-child{grid-column:span 2}}
+/* 手機：站名欄用 rem（不用 em），.frow 13px 與 .dhead 12px 才會同寬對齊。
+   7.2rem≈115px，放得下最長的「主題匯流訊號報」（13px 實測 107px）；14 格圓點仍有約 11px。
+   圓點間距維持 3px：「今天」那格的外框往外凸 3px，間距再縮就會壓到隔壁。 */
+@media(max-width:420px){.frow,.dhead{grid-template-columns:7.2rem minmax(0,1fr);gap:6px}.frow{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+  <div class="meta-row">
+    <span>每日門面</span>
+    <span id="clock">讀取中…</span>
+    <span class="sp"></span>
+    <button id="rf" type="button">重新整理</button>
+  </div>
+  <section class="brief s-brief" id="brief" aria-label="三庫合一晨報">
+    <div class="bh"><span class="name">三庫合一晨報</span><span class="cad">每日 09:00</span><span class="num" id="br-date"></span><span class="chip due" id="br-pill">讀取中</span></div>
+    <div class="bgrid">
+      <div>
+        <h1 id="br-head">正在讀取今天的晨報…</h1>
+        <div class="bt"><b class="num" id="br-tv">—</b><span>市場溫度（0–100）<br><span class="num" id="br-tprev"></span></span></div>
+        <div class="bbar" aria-hidden="true"><i id="br-tbar"></i><u id="br-tmark"></u></div>
+      </div>
+      <div class="bj"><div class="lab2">今天的判斷</div><ol id="br-js"></ol></div>
+    </div>
+    <a class="bgo" href="https://gundamnboy.github.io/morning-brief/" target="_blank" rel="noreferrer">讀晨報全文 →</a>
+  </section>
+  <div class="hero">
+    <div>
+      <h2 class="vh" id="verdict">正在讀取十個站的索引…</h2>
+      <p class="lead" id="verdict-sub">只讀各站索引檔，不載當日全文。要讀內文，點卡片進原站。</p>
+    </div>
+    <div class="fresh" aria-label="近 14 天各站更新紀錄">
+      <div class="dhead"><div>近 14 天</div><div><span id="d0"></span><span>今天</span></div></div>
+      <div id="fresh"></div>
+      <div class="cap">實心＝那一天有出刊。週刊型的站點一週一個點是正常的。</div>
+    </div>
+  </div>
+  <div class="kpi" id="kpi"></div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+  <h2>十個站的最新一期</h2>
+  <p class="sub">卡片順序固定。狀態標籤：今天、昨天的、落後 N 天、抓不到。</p>
+  <div class="grid" id="grid"></div>
+</div>
+</main>
+
+<footer class="band note">
+<div class="wrap">
+  <p><b>這一頁怎麼運作。</b>載入時去抓十個站自己的索引檔（advisory／chart／podcast／research／equity／fear／gauge／horizon 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
+  <p><b>頁首是三庫合一晨報。</b>讀 morning-brief 的 <code>data/index.json</code>，只取標題、市場溫度和五條判斷。晨報每天 09:00 後更新，09:00 前顯示「昨天的」是正常的。</p>
+  <p><b>恐懼面板只在交易日更新。</b>台北時間週二到週六 06:45 更新（美股收盤後），所以「落後」只算這五天：週日和週一顯示「最新」，更新日早上 06:45 前顯示「前一交易日」，都是正常的。</p>
+  <p><b>每次抓都加時間戳。</b>GitHub Pages 的 CDN 會回舊檔——2026/8/25 實測：不加時間戳，chart 的索引回 08-21、bubble 回 08-17；加了才拿到真正的 08-24 與 08-25。</p>
+  <p><b>抓不到會紅框寫明原因。</b>不靜默留白，因為「沒抓到」跟「那天本來就沒更新」是兩件事。</p>
+</div>
+</footer>
+
+<script>
+"use strict";
+{
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+var T=function(s){return String(s==null?"":s).replace(/<[^>]*>/g,"");};
+var TPE=function(d){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",
+  year:"numeric",month:"2-digit",day:"2-digit"}).format(d);};
+var CLK=function(d){return new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",
+  month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(d);};
+var gap=function(a,b){return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5);};
+var addDays=function(s,n){var d=new Date(Date.parse(s+"T00:00:00Z")+n*864e5);return d.toISOString().slice(0,10);};
+async function J(u){
+  if(window.KB_SNAPSHOT&&window.KB_SNAPSHOT[u]) return window.KB_SNAPSHOT[u];
+  var r=await fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+function chips(a){
+  if(!a||!a.length) return "";
+  return '<div class="chips">'+a.map(function(x){return '<span class="tag">'+E(x)+"</span>";}).join("")+"</div>";
+}
+function sec(label,html){ return html? '<div><div class="lab">'+E(label)+"</div>"+html+"</div>" : ""; }
+function num(v,d){ return (v==null||v==="")?"—":(typeof v==="number"?v.toFixed(d==null?1:d):E(v)); }
+function arrow(d){
+  var m={up:"▲",down:"▼",flat:"—",rise:"▲",fall:"▼","+":"▲","-":"▼","1":"▲","-1":"▼","0":"—"};
+  var k=String(d==null?"":d).toLowerCase();
+  return m[k]!=null? m[k] : E(d);
+}
+function pct(v){
+  if(v==null||v==="") return "—";
+  var n=Number(v); if(isNaN(n)) return E(v);
+  return '<span class="'+(n>0?"up":n<0?"down":"")+'">'+(n>0?"+":"")+n.toFixed(2)+"%</span>";
+}
+function dates(a){ return (a||[]).map(function(x){return x.date;}).filter(Boolean); }
+
+var KPI={};
+var SYS=[
+ { id:"advisory", name:"投顧知識庫", cad:"每日 07:30", cadence:"daily",
+   site:"https://gundamnboy.github.io/advisory-rewrite/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/advisory-rewrite/data/index.json");
+     var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一天");
+     if(e.thermo!=null) KPI.thermo={v:e.thermo,prev:((d.days||[])[1]||{}).thermo};
+     var m=[]; if(e.thermo!=null)m.push("溫度 "+e.thermo); if(e.cards!=null)m.push(e.cards+" 張卡");
+     if(e.stamp)m.push(e.stamp);
+     var snap=(e.snap||[]).length? "<table>"+(e.snap||[]).map(function(s){
+       return "<tr><td>"+E(s.k)+'</td><td class="n">'+E(s.num)+'</td><td class="n">'+pct(s.chgPct)+"</td></tr>";}).join("")+"</table>":"";
+     var pulse=(e.pulse||[]).length? "<table>"+(e.pulse||[]).map(function(p){
+       return "<tr><td>"+E(p.k)+'</td><td class="n">'+arrow(p.dir)+"</td></tr>";}).join("")+"</table>":"";
+     var watch=(e.watch||[]).length? '<ul class="list">'+(e.watch||[]).map(function(w){
+       return "<li><b>"+E(w.d)+"</b>"+E(w.t)+"</li>";}).join("")+"</ul>":"";
+     return {date:e.date, dates:dates(d.days), head:T(e.headline), meta:m.join(" · "), tags:e.threads,
+       detail: sec("脈動",pulse)+sec("快照",snap)+sec("行事曆",watch)};
+   }},
+ { id:"chart", name:"每日五圖", cad:"每日 11:30", cadence:"daily",
+   site:"https://gundamnboy.github.io/chart-of-the-day/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/chart-of-the-day/data/index.json");
+     var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一天");
+     var m=[]; if(e.charts!=null)m.push(e.charts+" 張圖"); if(d.updatedLabel)m.push(d.updatedLabel);
+     return {date:e.date, dates:dates(d.days), head:T(e.headline), meta:m.join(" · "), tags:e.themes,
+       detail: sec("圖種",chips(e.kinds))};
+   }},
+ { id:"podcast", name:"Podcast 摘譯", cad:"每日 03:00", cadence:"daily",
+   site:"https://gundamnboy.github.io/podcast-knowledge-digest/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/podcast-knowledge-digest/data/index.json");
+     var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一天");
+     var sh=e.shows||[];
+     return {date:e.date, dates:dates(d.days),
+       head:(e.episodeCount!=null?e.episodeCount+" 集："+sh.join("、"):T(e.label||"")),
+       meta:[e.label, d.updatedLabel].filter(Boolean).join(" · "), tags:null, detail:""};
+   }},
+ { id:"bubble", name:"AI 泡沫監控", cad:"每日", cadence:"daily",
+   site:"https://gundamnboy.github.io/ai-bubble-monitor/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/ai-bubble-monitor/data.json");
+     var built=(d.meta||{}).built; if(!built) throw new Error("data.json 沒有 meta.built");
+     var zone=""; var zs=d.zones||[];
+     for(var i=0;i<zs.length;i++){ if(d.composite<=zs[i].max){ zone=zs[i].label; break; } }
+     if(!zone&&zs.length) zone=zs[zs.length-1].label;
+     var dm=d.dimMeta||{}, dims=d.dims||{};
+     var dt=Object.keys(dims).length? "<table>"+Object.keys(dims).map(function(k){
+       return "<tr><td>"+E((dm[k]&&dm[k].name)||k)+'</td><td class="n">'+num(dims[k])+"</td></tr>";}).join("")+"</table>":"";
+     var q=d.quadrant||{}, st=d.stage||{};
+     var qt="<table>"+
+       "<tr><td>熱度</td><td class=\"n\">"+num(q.heat)+"</td></tr>"+
+       "<tr><td>支撐</td><td class=\"n\">"+num(q.support)+"</td></tr>"+
+       (q.regime?"<tr><td>狀態</td><td class=\"n\">"+E(q.regime)+"</td></tr>":"")+"</table>";
+     var trs=d.triggers||[], lit=trs.filter(function(t){return Number(t.state)>=1;}).length;
+     var h=d.history||[];
+     KPI.bubble={v:d.composite,zone:zone,prev:(h.length>1?h[h.length-2].composite:null),regime:q.regime,lit:lit,tot:trs.length};
+     return {date:built, dates:dates(h), head:T(st.label||""), meta:["綜合 "+num(d.composite),zone].filter(Boolean).join(" · "), tags:null,
+       detail: sec("構面",dt)+sec("象限",qt)+(trs.length?sec("觸發器",'<div class="sk">'+lit+" / "+trs.length+" 個亮燈</div>"):"")};
+   }},
+ { id:"convergence", name:"主題匯流訊號報", cad:"每週一 16:00", cadence:"weekly",
+   site:"https://gundamnboy.github.io/convergence-weekly/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/convergence-weekly/data/index.json");
+     var arr=d.issues||d.days||[], e=arr[0]; if(!e) throw new Error("索引裡沒有任何一期");
+     var dims=e.dims||{};
+     var dt=Object.keys(dims).length? "<table>"+Object.keys(dims).map(function(k){
+       return "<tr><td>"+E(k)+'</td><td class="n">'+num(dims[k])+"</td></tr>";}).join("")+"</table>":"";
+     var q=e.quadrant||{};
+     var qt="<table>"+
+       "<tr><td>台股熱度</td><td class=\"n\">"+num(e.twHeat)+"</td></tr>"+
+       "<tr><td>階段</td><td class=\"n\">"+num(e.stage)+"</td></tr>"+
+       "<tr><td>象限熱度</td><td class=\"n\">"+num(q.heat)+"</td></tr>"+
+       "<tr><td>象限支撐</td><td class=\"n\">"+num(q.support)+"</td></tr>"+
+       (e.trigLit!=null?"<tr><td>觸發點亮</td><td class=\"n\">"+E(e.trigLit)+"</td></tr>":"")+"</table>";
+     if(e.twHeat!=null) KPI.tw={v:e.twHeat,issue:e.issue};
+     return {date:e.date, dates:dates(arr), head:T(e.headline),
+       meta:[(e.issue!=null?"第 "+e.issue+" 期":null),(e.composite!=null?"綜合 "+num(e.composite):null)].filter(Boolean).join(" · "), tags:null,
+       detail: sec("構面",dt)+sec("量化",qt)};
+   }},
+ { id:"research", name:"外資報告週摘", cad:"每週日 23:00", cadence:"weekly",
+   site:"https://gundamnboy.github.io/broker-research-digest/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/broker-research-digest/data/index.json");
+     var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一期");
+     var bk=e.brokers||{};
+     var bt=Object.keys(bk).length? "<table>"+Object.keys(bk).map(function(k){
+       return "<tr><td>"+E(k)+'</td><td class="n">'+E(bk[k])+"</td></tr>";}).join("")+"</table>":"";
+     var it=(e.items||[]).length? '<ul class="list">'+(e.items||[]).map(function(x){
+       return "<li><b>"+E(x.broker)+"</b>"+E(x.headline||x.title||x.slug)+"</li>";}).join("")+"</ul>":"";
+     var rg=(e.range||[]).length===2? e.range[0]+" – "+e.range[1] : "";
+     var first=(e.items||[])[0];
+     return {date:e.date, dates:dates(d.days), head:first?T(first.headline||first.title):(rg?"涵蓋 "+rg:""),
+       meta:[e.week,rg,(e.reports!=null?e.reports+" 份":null),
+         (Object.keys(bk).length?Object.keys(bk).length+" 家":null)].filter(Boolean).join(" · "), tags:null,
+       detail: sec("券商",bt)+sec("標籤",chips(e.tags))+sec("報告",it)};
+   }},
+ { id:"equity", name:"個股研究", cad:"每日 07:30", cadence:"daily",
+   site:"https://gundamnboy.github.io/equity-desk-site/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/equity-desk-site/data/index.json");
+     var L=d.latest||{}; if(!d.checked) throw new Error("索引裡沒有 checked（每日監控日期）");
+     var c=L.counts||{}, R=["買進","加碼","中立","減碼","賣出"];
+     var ct="<table>"+R.map(function(k){return "<tr><td>"+E(k)+'</td><td class="n">'+E(c[k]==null?"—":c[k])+"</td></tr>";}).join("")+"</table>";
+     var rc=(L.recent||[]).length? '<ul class="list">'+(L.recent||[]).map(function(x){
+       return "<li><b>"+E(x.date)+" · "+E(x.kind)+"</b>"+E(x.t)+" "+E(x.rating)+(x.prev&&x.prev!==x.rating?"（原 "+E(x.prev)+"）":"")+(x.action?"："+E(x.action):"")+"</li>";}).join("")+"</ul>":"";
+     var ev=(L.events||[]).length? '<ul class="list">'+(L.events||[]).map(function(x){
+       return "<li><b>"+E(x.date)+"</b>"+E(x.t)+" "+E(x.label)+"</li>";}).join("")+"</ul>":"";
+     return {date:d.checked, dates:dates(d.days), head:T(L.headline||""),
+       meta:["美股 "+E(L.us)+" · 日股 "+E(L.jp), (d.updated?"最新報告 "+d.updated:null)].filter(Boolean).join(" · "), tags:null,
+       detail: sec("評等分布",ct)+sec("最近一週",rc)+sec("重大事件待重新評估",ev)};
+   }},
+ { id:"fear", name:"恐懼面板", cad:"週二到六 06:45", cadence:"weekday",
+   site:"https://gundamnboy.github.io/fear-panel/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/fear-panel/data/index.json");
+     var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一天");
+     if(!d.checked) throw new Error("索引裡沒有 checked（每日更新日期）");
+     var f=function(v){return (v==null||v==="")?"—":Number(v).toFixed(1)+"%";};
+     var mk=function(n,x){x=x||{};return n+" "+f(x.dd)+(x.stress?"（壓力區）":"");};
+     var qt="<table>"+[["台股",e.tw],["美股",e.us]].map(function(r){var x=r[1]||{};
+       return "<tr><td>"+r[0]+'</td><td class="n">'+f(x.dd)+'</td><td class="n">一半 '+f(x.q50)+'</td><td class="n">一成 '+f(x.q10)+'</td><td class="n">部位 '+(x.risk==null?"—":x.risk)+"</td></tr>";}).join("")+"</table>";
+     return {date:d.checked, dates:dates(d.days), head:T(e.headline||""),
+       meta:[mk("台股",e.tw),mk("美股",e.us)].join(" · "), tags:e.stress,
+       detail: sec("今天的變化",(e.alerts||[]).length?'<ul class="list">'+e.alerts.map(function(a){return "<li>"+E(a)+"</li>";}).join("")+"</ul>":'<div class="sk">沒有新的警示。</div>')+sec("距一年高點、再跌幅與等風險部位",qt)+sec("怎麼讀",'<div class="sk">一半、一成：20 個交易日內，有一半或一成機率跌得比這個數字更深。部位：美股放 100 時，震盪比較接近的金額。不是買賣訊號。</div>')};
+   }},
+ { id:"gauge", name:"台灣景氣儀表", cad:"每日 18:20", cadence:"daily",
+   site:"https://gundamnboy.github.io/taiwan-gauge/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/taiwan-gauge/data/index.json");
+     if(!d.updated) throw new Error("索引裡沒有 updated（更新時間）");
+     var f=function(v){return (v==null||v==="")?"—":Number(v).toFixed(2)+"%";};
+     var bad=(d.sources||0)-(d.sources_ok||0);
+     var z=function(v){return v==null?"—":(v>=0?"+":"−")+Math.abs(v).toFixed(2);};
+     var tb="<table>"+[["AI 活動指數",z(d.ai)],["非 AI 活動指數",z(d.non)],["GDP 估計"+(d.gdp_q?"（"+d.gdp_q+"）":""),d.gdp==null?"—":Number(d.gdp).toFixed(1)+"%"],["失業率",f(d.u)],["金融壓力指數"+(d.stress_level?"（"+d.stress_level+"）":""),d.stress==null?"—":Math.round(d.stress)+" / 100"],["金融情勢指數（正值偏緊）",z(d.fci)],[(d.risk_year||"明年 ")+"GDP 八成區間",d.risk_lo==null?"—":Number(d.risk_lo).toFixed(1)+"–"+Number(d.risk_hi).toFixed(1)+"%"],["有效利率（重貼現率 "+(d.rate==null?"—":d.rate)+"%）",f(d.rate_eff)],["下次理監事會再升半碼",d.hike_p==null?"—":"約 "+Math.round(d.hike_p)+"%"],["一年內景氣開始收縮",d.rec_year==null?"—":"約 "+Math.round(d.rec_year)+"%"],["CPI 年增率",f(d.cpi)],[(d.cpi_now_m?+d.cpi_now_m.slice(5)+" 月":"")+" CPI 即時預測",d.cpi_now==null?"—":f(d.cpi_now)],["截尾平均",f(d.trim)],["黏性物價",f(d.sticky)],["漲價廣度",d.wide==null?"—":Math.round(d.wide)+"%"]].map(function(r){
+       return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+"</td></tr>";}).join("")+"</table>";
+     return {date:d.updated.slice(0,10), dates:dates(d.days), head:T(d.headline||""),
+       meta:["景氣 "+(d.growth_month||"—"), "物價 "+(d.month||"—"), bad>0?bad+" 個來源異常":"來源正常"].join(" · "), tags:null,
+       detail: sec("重點",'<div class="sk">'+E(d.summary||"")+"</div>")+sec("主要讀數",tb)};
+   }},
+ { id:"horizon", name:"海天線", cad:"每日 10:43", cadence:"daily",
+   site:"https://gundamnboy.github.io/horizon/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/horizon/data/index.json");
+     if(!d.updated) throw new Error("索引裡沒有 updated（更新時間）");
+     var bad=(d.sources||0)-(d.sources_ok||0), lit=d.lit||[];
+     var f=function(v,n){return v==null?"—":Number(v).toFixed(n);};
+     var pr=function(k,a,n,t){a=a||[];return "<tr><td>"+k+'</td><td class="n">'+f(a[0],n)+'</td><td class="n">'+t+" "+f(a[1],n)+"</td></tr>";};
+     var tb="<table>"+pr("共機，架次／日",d.air,1,"去年")+pr("共艦與公務船，艘／日",d.ship,1,"去年")+pr("台灣海峽商船，艘／日",d.ts,0,"去年")+pr("呂宋海峽商船，艘／日",d.ls,0,"去年")+pr("美元兌台幣",d.twd,2,"警戒")+pr("美國高收益債利差，%",d.hy,2,"警戒")+pr("沒有回報位置的船，%",d.dark,0,"平均")+"</table>";
+     var left=d.truce?gap(TPE(new Date()),d.truce):null;
+     return {date:d.updated.slice(0,10), dates:dates(d.days), head:d.headline?"過去一年，"+T(d.headline):"",
+       meta:["警戒線亮 "+lit.length+" / "+(d.lines||6), "執法第 "+(d.stage||"—")+" 階（共 5 階）", bad>0?bad+" 個來源沿用舊值":"來源正常"].join(" · "), tags:lit,
+       detail: sec("主要讀數（海空活動是近 28 日平均）",tb)+sec("定位干擾",'<div class="sk">'+(d.gps?"台灣周邊有 "+E(d.gps)+" 格受到干擾。":"台灣周邊沒有受到干擾的格子。")+"</div>")+(left!=null&&left>=0?sec("倒數",'<div class="sk">美中貿易休兵還有 '+left+" 天到期。</div>"):"")};
+   }}
+];
+
+var RES={};
+var BRIEF={id:"brief",name:"三庫合一晨報",cadence:"daily",site:"https://gundamnboy.github.io/morning-brief/"};
+var JST={up:["加強","up"],turn:["轉向","turn"],div:["背離","div"],new:["新增","new"],down:["減弱","down"]};
+var clamp=function(x){x=Number(x);return isNaN(x)?0:Math.max(0,Math.min(100,x));};
+var tv=function(t){return (t&&typeof t==="object")?t.v:t;};
+async function brief(){
+  var box=document.getElementById("brief"), pill=document.getElementById("br-pill");
+  var g=function(id){return document.getElementById(id);};
+  box.classList.remove("err");
+  pill.className="chip due"; pill.textContent="讀取中";
+  try{
+    var d=await J(BRIEF.site+"data/index.json");
+    var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一天");
+    var st=state(BRIEF,e.date);
+    RES.brief={date:e.date,dates:dates(d.days),st:st};
+    pill.className="chip "+st[0]; pill.textContent=st[1];
+    g("br-date").textContent=e.date+(e.weekday?"（"+e.weekday+"）":"");
+    g("br-head").textContent=T(e.headline||"");
+    var v=tv(e.thermo), p=tv(((d.days||[])[1]||{}).thermo);
+    g("br-tv").textContent=(v!=null)?v:"—";
+    g("br-tprev").textContent=(v!=null&&p!=null)?"前一期 "+p+"，"+(v-p>=0?"+":"")+(v-p):"";
+    g("br-tbar").style.width=clamp(v)+"%";
+    if(p!=null){g("br-tmark").style.left=clamp(p)+"%";g("br-tmark").style.display="block";}
+    else g("br-tmark").style.display="none";
+    var js=e.judgments||[];
+    g("br-js").innerHTML=js.length? js.map(function(j,n){var s=JST[j.status]||[j.status,""];
+      return '<li><span class="jc '+E(s[1])+'">'+E(s[0])+"</span><span>"+(n+1)+". "+E(j.short)+"</span></li>";}).join("")
+      : '<li class="sk">這一期沒有判斷</li>';
+  }catch(err){
+    RES.brief={err:true,dates:[]};
+    box.classList.add("err");
+    pill.className="chip bad"; pill.textContent="抓不到";
+    g("br-date").textContent="";
+    g("br-head").textContent="晨報抓不到："+String(err&&err.message||err);
+    g("br-tv").textContent="—"; g("br-tprev").textContent="";
+    g("br-tbar").style.width="0"; g("br-tmark").style.display="none";
+    g("br-js").innerHTML="";
+  }
+  fresh();
+}
+function state(sys,date){
+  var g=gap(date,TPE(new Date()));
+  if(sys.cadence==="daily"){
+    if(g<=0) return ["ok","今天"];
+    if(g===1) return ["due","昨天的"];
+    return ["warn","落後 "+g+" 天"];
+  }
+  if(sys.cadence==="weekday"){
+    if(g<=0) return ["ok","今天"];
+    var bd=0,x=date,k=0;
+    while(x<TPE(new Date())&&k++<60){x=addDays(x,1);var w=new Date(x+"T00:00:00Z").getUTCDay();if(w>1)bd++;}
+    if(bd<=0) return ["ok","最新"];
+    if(bd===1) return ["due","前一交易日"];
+    return ["warn","落後 "+bd+" 個交易日"];
+  }
+  if(g<=7) return ["ok","本期"];
+  if(g<=10) return ["due","落後 "+g+" 天"];
+  return ["warn","落後 "+g+" 天"];
+}
+
+function skeleton(){
+  document.getElementById("grid").innerHTML=SYS.map(function(s){
+    return '<article class="card s-'+s.id+'" id="c-'+s.id+'">'+
+      '<div class="ch"><span class="name">'+E(s.name)+'</span>'+
+      '<span class="cad">'+E(s.cad)+'</span>'+
+      '<span class="chip due" id="p-'+s.id+'">讀取中</span></div>'+
+      '<div class="cb" id="b-'+s.id+'"><span class="sk">…</span></div>'+
+      '<div class="foot"><span class="meta num" id="d-'+s.id+'"></span>'+
+      '<a class="go" target="_blank" rel="noreferrer" href="'+s.site+'">開原站 →</a></div></article>';
+  }).join("");
+}
+
+function fresh(){
+  var today=TPE(new Date()), start=addDays(today,-13);
+  document.getElementById("d0").textContent=start.slice(5).replace("-","/");
+  document.getElementById("fresh").innerHTML=[BRIEF].concat(SYS).map(function(s){
+    var r=RES[s.id], have={};
+    ((r&&r.dates)||[]).forEach(function(x){have[x]=1;});
+    var cells="";
+    for(var i=0;i<14;i++){var dd=addDays(start,i);
+      cells+='<i class="'+(have[dd]?"on":"")+(i===13?" today":"")+'" title="'+dd+(have[dd]?" 有出刊":" 無")+'"></i>';}
+    return '<div class="frow s-'+s.id+'"><a href="'+(s.id==="brief"?"#brief":"#c-"+s.id)+'"><span class="sw"></span>'+E(s.name)+'</a><div class="dots">'+cells+"</div></div>";
+  }).join("");
+}
+
+function verdict(){
+  var n=SYS.length, ok=[], late=[], bad=[];
+  SYS.forEach(function(s){var r=RES[s.id]; if(!r) return;
+    if(r.err) bad.push(s.name); else if(r.st[0]==="warn") late.push(s.name+"落後 "+gap(r.date,TPE(new Date()))+" 天"); else ok.push(s.name);});
+  var done=ok.length+late.length+bad.length;
+  var h=done<n? "已讀到 "+done+" / "+n+" 站…" :
+    (late.length+bad.length===0? "十站都是最新的" : ok.length+" 站正常，"+late.concat(bad.map(function(x){return x+"抓不到";})).join("、"));
+  var el=document.getElementById("verdict"); el.textContent="";
+  if(done===n&&late.length+bad.length>0){
+    el.appendChild(document.createTextNode(ok.length+" 站正常"));
+    late.concat(bad.map(function(x){return x+"抓不到";})).forEach(function(x){
+      el.appendChild(document.createElement("br")); el.appendChild(document.createTextNode(x));});
+  } else el.textContent=h;
+}
+
+function kpi(){
+  var t=KPI.thermo,b=KPI.bubble,w=KPI.tw;
+  var dlt=function(a,p){ if(a==null||p==null||p==="") return ""; var x=Number(a)-Number(p); if(isNaN(x)) return ""; return "前值 "+E(p)+"，"+(x>0?"+":"")+(Math.round(x*10)/10); };
+  var cells=[
+    ["advisory","市場溫度", t?E(t.v):"—", t?dlt(t.v,t.prev):"投顧知識庫"],
+    ["bubble","泡沫綜合分數", b?num(b.v):"—", b?E(b.zone):"AI 泡沫監控"],
+    ["bubble","泡沫象限", b&&b.regime?E(b.regime.split("（")[0]):"—", b&&b.regime&&b.regime.indexOf("（")>0?E(b.regime.slice(b.regime.indexOf("（")+1).replace("）","")):""],
+    ["bubble","觸發器亮燈", b?b.lit+" / "+b.tot:"—", "AI 泡沫監控"],
+    ["convergence","台股熱度", w?num(w.v):"—", w?"匯流週報第 "+E(w.issue)+" 期":"主題匯流訊號報"]
+  ];
+  document.getElementById("kpi").innerHTML=cells.map(function(c){
+    return '<div class="s-'+c[0]+'"><small><span class="sw"></span>'+c[1]+'</small><b class="num">'+c[2]+'</b><em class="num">'+c[3]+"</em></div>";}).join("");
+}
+
+async function one(s){
+  var card=document.getElementById("c-"+s.id),
+      pill=document.getElementById("p-"+s.id),
+      body=document.getElementById("b-"+s.id),
+      dat =document.getElementById("d-"+s.id);
+  pill.className="chip due"; pill.textContent="讀取中";
+  body.innerHTML='<span class="sk">…</span>';
+  card.classList.remove("err","warn");
+  try{
+    var r=await s.load();
+    var st=state(s,r.date);
+    r.st=st; RES[s.id]=r;
+    pill.className="chip "+st[0]; pill.textContent=st[1];
+    if(st[0]==="warn") card.classList.add("warn");
+    dat.textContent=r.date;
+    body.innerHTML=(r.head?'<div class="head">'+E(r.head)+"</div>":"")+
+      (r.meta?'<div class="meta">'+E(r.meta)+"</div>":"")+
+      chips(r.tags)+
+      (r.detail?"<details><summary>展開摘要</summary><div class=\"body\">"+r.detail+"</div></details>":"");
+  }catch(err){
+    RES[s.id]={err:true,dates:[]};
+    card.classList.add("err");
+    pill.className="chip bad"; pill.textContent="抓不到";
+    dat.textContent="";
+    body.innerHTML='<div class="err-msg">'+E(String(err&&err.message||err))+
+      '</div><div class="meta">若這一頁是用 file:// 直接開的，瀏覽器可能擋掉跨站讀取——放到任何 http 伺服器或 GitHub Pages 上即可。</div>';
+  }
+  fresh(); verdict(); kpi();
+}
+
+function all(){
+  document.getElementById("clock").textContent="台北時間 "+CLK(new Date())+" 讀取";
+  RES={}; KPI={}; fresh(); kpi(); verdict();
+  brief();
+  SYS.forEach(one);
+}
+skeleton(); all();
+document.getElementById("rf").addEventListener("click",all);
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) all(); });
+}
+</script>
+</body>
+</html>
