@@ -35,7 +35,7 @@ function dates(a){ return (a||[]).map(function(x){return x.date;}).filter(Boolea
 
 var KPI={};
 var SYS=[
- { id:"advisory", name:"投顧知識庫", cad:"每日 07:30", cadence:"daily",
+ { id:"advisory", name:"星圖", en:"Asterism", full:"財經新聞日報", cad:"每日 07:30", cadence:"daily",
    site:"https://gundamnboy.github.io/advisory-rewrite/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/advisory-rewrite/data/index.json");
@@ -52,7 +52,7 @@ var SYS=[
      return {date:e.date, dates:dates(d.days), head:T(e.headline), meta:m.join(" · "), tags:e.threads,
        detail: sec("脈動",pulse)+sec("快照",snap)+sec("行事曆",watch)};
    }},
- { id:"chart", name:"每日五圖", cad:"每日 11:30", cadence:"daily",
+ { id:"chart", name:"顯影", en:"Exposure", full:"市場圖表日報", cad:"每日 11:30", cadence:"daily",
    site:"https://gundamnboy.github.io/chart-of-the-day/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/chart-of-the-day/data/index.json");
@@ -61,7 +61,7 @@ var SYS=[
      return {date:e.date, dates:dates(d.days), head:T(e.headline), meta:m.join(" · "), tags:e.themes,
        detail: sec("圖種",chips(e.kinds))};
    }},
- { id:"podcast", name:"Podcast 摘譯", cad:"每日 03:00", cadence:"daily",
+ { id:"podcast", name:"弦外", en:"Overtone", full:"財經節目日報", cad:"每日 03:00", cadence:"daily",
    site:"https://gundamnboy.github.io/podcast-knowledge-digest/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/podcast-knowledge-digest/data/index.json");
@@ -71,7 +71,7 @@ var SYS=[
        head:(e.episodeCount!=null?e.episodeCount+" 集："+sh.join("、"):T(e.label||"")),
        meta:[e.label, d.updatedLabel].filter(Boolean).join(" · "), tags:null, detail:""};
    }},
- { id:"bubble", name:"AI 泡沫監控", cad:"每日", cadence:"daily",
+ { id:"bubble", name:"張力", en:"Tension", full:"AI 泡沫監測", cad:"每日", cadence:"daily",
    site:"https://gundamnboy.github.io/ai-bubble-monitor/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/ai-bubble-monitor/data.json");
@@ -93,7 +93,7 @@ var SYS=[
      return {date:built, dates:dates(h), head:T(st.label||""), meta:["綜合 "+num(d.composite),zone].filter(Boolean).join(" · "), tags:null,
        detail: sec("構面",dt)+sec("象限",qt)+(trs.length?sec("觸發器",'<div class="sk">'+lit+" / "+trs.length+" 個亮燈</div>"):"")};
    }},
- { id:"convergence", name:"主題匯流訊號報", cad:"每週一 16:00", cadence:"weekly",
+ { id:"convergence", name:"合流", en:"Confluence", full:"主題匯流週報", cad:"每週一 16:00", cadence:"weekly",
    site:"https://gundamnboy.github.io/convergence-weekly/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/convergence-weekly/data/index.json");
@@ -113,7 +113,7 @@ var SYS=[
        meta:[(e.issue!=null?"第 "+e.issue+" 期":null),(e.composite!=null?"綜合 "+num(e.composite):null)].filter(Boolean).join(" · "), tags:null,
        detail: sec("構面",dt)+sec("量化",qt)};
    }},
- { id:"research", name:"外資報告週摘", cad:"每週日 23:00", cadence:"weekly",
+ { id:"research", name:"層理", en:"Strata", full:"外資報告週報", cad:"每週日 23:00", cadence:"weekly",
    site:"https://gundamnboy.github.io/broker-research-digest/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/broker-research-digest/data/index.json");
@@ -130,7 +130,7 @@ var SYS=[
          (Object.keys(bk).length?Object.keys(bk).length+" 家":null)].filter(Boolean).join(" · "), tags:null,
        detail: sec("券商",bt)+sec("標籤",chips(e.tags))+sec("報告",it)};
    }},
- { id:"equity", name:"個股研究", cad:"每日 07:30", cadence:"daily",
+ { id:"equity", name:"水準", en:"Benchmark", full:"美日個股研究", cad:"每日 07:30", cadence:"daily",
    site:"https://gundamnboy.github.io/equity-desk-site/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/equity-desk-site/data/index.json");
@@ -145,7 +145,7 @@ var SYS=[
        meta:["美股 "+E(L.us)+" · 日股 "+E(L.jp), (d.updated?"最新報告 "+d.updated:null)].filter(Boolean).join(" · "), tags:null,
        detail: sec("評等分布",ct)+sec("最近一週",rc)+sec("重大事件待重新評估",ev)};
    }},
- { id:"fear", name:"恐懼面板", cad:"週二到六 06:45", cadence:"weekday",
+ { id:"fear", name:"測深", en:"Fathom", full:"市場壓力監測", cad:"週二到六 06:45", cadence:"weekday",
    site:"https://gundamnboy.github.io/fear-panel/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/fear-panel/data/index.json");
@@ -159,7 +159,7 @@ var SYS=[
        meta:[mk("台股",e.tw),mk("美股",e.us)].join(" · "), tags:e.stress,
        detail: sec("今天的變化",(e.alerts||[]).length?'<ul class="list">'+e.alerts.map(function(a){return "<li>"+E(a)+"</li>";}).join("")+"</ul>":'<div class="sk">沒有新的警示。</div>')+sec("距一年高點、再跌幅與等風險部位",qt)+sec("怎麼讀",'<div class="sk">一半、一成：20 個交易日內，有一半或一成機率跌得比這個數字更深。部位：美股放 100 時，震盪比較接近的金額。不是買賣訊號。</div>')};
    }},
- { id:"gauge", name:"台灣景氣儀表", cad:"每日 18:20", cadence:"daily",
+ { id:"gauge", name:"稜線", en:"Ridgeline", full:"台灣景氣監測", cad:"每日 18:20", cadence:"daily",
    site:"https://gundamnboy.github.io/taiwan-gauge/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/taiwan-gauge/data/index.json");
@@ -173,7 +173,7 @@ var SYS=[
        meta:["景氣 "+(d.growth_month||"—"), "物價 "+(d.month||"—"), bad>0?bad+" 個來源異常":"來源正常"].join(" · "), tags:null,
        detail: sec("重點",'<div class="sk">'+E(d.summary||"")+"</div>")+sec("主要讀數",tb)};
    }},
- { id:"horizon", name:"海天線", cad:"每日 10:43", cadence:"daily",
+ { id:"horizon", name:"海天線", en:"Horizon", full:"台海風險監測", cad:"每日 10:43", cadence:"daily",
    site:"https://gundamnboy.github.io/horizon/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/horizon/data/index.json");
@@ -189,7 +189,7 @@ var SYS=[
    }}
 ];
 
-var BRIEF={id:"brief",name:"三庫合一晨報",cadence:"daily",site:"https://gundamnboy.github.io/morning-brief/"};
+var BRIEF={id:"brief",name:"初光",cadence:"daily",site:"https://gundamnboy.github.io/morning-brief/"};
 var JST={up:["加強","up"],turn:["轉向","turn"],div:["背離","div"],new:["新增","new"],down:["減弱","down"]};
 var clamp=function(x){x=Number(x);return isNaN(x)?0:Math.max(0,Math.min(100,x));};
 var tv=function(t){return (t&&typeof t==="object")?t.v:t;};

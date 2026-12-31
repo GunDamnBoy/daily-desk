@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>每日門面</title>
+<title>日軌 Orbit｜每日網站總覽</title>
+<meta name="apple-mobile-web-app-title" content="日軌">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='14'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M0 0h64v64H0z' fill='%230a0b34'/%3E%3Cg fill='none' stroke-width='5.5'%3E%3Ccircle cx='32' cy='32' r='23' stroke='%23ff8fab'/%3E%3Ccircle cx='32' cy='32' r='13.5' stroke='%234fb3e8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0a0b34">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,6 +60,7 @@ h1{font-size:clamp(33px,9.6vw,60px);max-width:none}.sub{font-size:15px;margin-to
 .site,.think{justify-content:flex-end;padding-bottom:0}.site .panel,.think .panel{width:auto;margin-inline:calc(var(--g)*-1);padding:70px var(--g) 64px;background:linear-gradient(rgba(14,16,68,0),rgba(14,16,68,.92) 78px)}.panel h2{font-size:42px}.hd.long{font-size:15px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.go{margin-top:14px;min-height:48px}details{margin-top:4px}
 .lt .in,.how{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mark i{font:500 .8em/1 var(--n);font-optical-sizing:none;font-variation-settings:"opsz" 13;letter-spacing:-.01em;margin-left:.22em}.mark small{display:inline-block;font:500 14px/1.25 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0;margin-left:14px;padding-left:14px;border-left:1px solid currentColor;vertical-align:.2em}@media(min-width:761px) and (max-width:1180px){.mark small{display:none}}@media(max-width:760px){.mark small{margin-left:10px;padding-left:10px}}.panel h2 i{font:500 .52em/1 var(--n);font-optical-sizing:none;font-variation-settings:"opsz" 13;letter-spacing:-.02em;margin-left:.3em}.panel .fu{font-weight:700;margin:-.2em 0 .7em}.lb em{display:none;font-style:normal;font-weight:400;margin-left:6px;font-size:14px}.lb:hover em,.lb:focus-visible em{display:inline}.idx em{font-style:normal;font-weight:400;margin-left:2px;font-size:14px;white-space:nowrap}.idx a:has(small:not(:empty)) em{display:none}
 </style>
 </head>
 <body>
@@ -69,9 +71,9 @@ h1{font-size:clamp(33px,9.6vw,60px);max-width:none}.sub{font-size:15px;margin-to
 <div class="tl" id="tl"><div><b class="num" id="tv">—</b><span id="tnote">市場溫度</span></div></div>
 <div class="clock" aria-hidden="true"><b class="num" id="ck">—</b><span id="cks">台北現在時間</span></div></div>
 <div class="steps" id="steps">
-<div class="step" data-k="hero"><header class="top"><span class="mark">每日門面</span><nav><a href="#think">今天的判斷</a><a href="#s-podcast">逐站看</a><a href="#how">怎麼看</a><button id="rf" type="button">重新整理</button></nav></header>
+<div class="step" data-k="hero"><header class="top"><span class="mark">日軌 <i>Orbit</i><small>每日網站總覽</small></span><nav><a href="#think">今天的判斷</a><a href="#s-podcast">逐站看</a><a href="#how">怎麼看</a><button id="rf" type="button">重新整理</button></nav></header>
 <h1 id="h1"><span>正在讀取今天的晨報</span></h1><p class="sub" id="sub"></p>
-<p class="meta0"><span id="verdict">讀取中</span><a href="https://gundamnboy.github.io/morning-brief/" target="_blank" rel="noreferrer">讀晨報全文<span id="bdate"></span></a></p>
+<p class="meta0"><span id="verdict">讀取中</span><a href="https://gundamnboy.github.io/morning-brief/" target="_blank" rel="noreferrer">讀初光全文<span id="bdate"></span></a></p>
 <nav class="idx" id="idx" aria-label="十個站的清單"></nav></div>
 <div class="step think" data-k="core" id="think"><div class="panel"><h2>今天的判斷</h2><ol id="js"><li><span>讀取中</span></li></ol></div></div>
 </div>
@@ -79,12 +81,12 @@ h1{font-size:clamp(33px,9.6vw,60px);max-width:none}.sub{font-size:15px;margin-to
 <nav class="dial" id="dial" aria-label="跳到各站"></nav>
 <section class="lt" id="how"><div class="in"><h2>AI 泡沫，<br>走到哪裡。</h2><dl id="kpi"></dl></div>
 <div class="how"><div><h3>怎麼看這張圖</h3><p>一圈是一個站，轉一圈是 24 小時，正上方是零點。白點是平常更新的時間，光尾從那時拖到現在。每圈有 14 條細線，代表近 14 天，亮的那天有更新，最外面那條是今天。</p></div>
-<div><h3>什麼時候算落後</h3><p>每天更新的站，超過一天沒有新資料才算落後。恐懼面板在週二到週六早上更新，週日和週一不算。週更的站超過十天才算。</p></div>
+<div><h3>什麼時候算落後</h3><p>每天更新的站，超過一天沒有新資料才算落後。測深在週二到週六早上更新，週日和週一不算。週更的站超過十天才算。</p></div>
 <div><h3>資料從哪裡來</h3><p>開啟時讀各站自己的索引檔。<span id="read"></span>想看原本的卡片版，<a href="classic.html">開舊版門面</a>，資料相同。</p></div></div></section>
 </main>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="orbit.js?v=6"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

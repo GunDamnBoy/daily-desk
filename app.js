@@ -1,4 +1,4 @@
-/* 每日門面：把 data.js 讀到的東西放上軌道與各站段落 */
+/* 日軌：把 data.js 讀到的東西放上軌道與各站段落 */
 "use strict";
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -13,11 +13,11 @@ const now=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',h
 const days=r=>{const t=TPE(new Date()),s=addDays(t,-13),h={};((r&&r.dates)||[]).forEach(x=>h[x]=1);return Array.from({length:14},(_,i)=>h[addDays(s,i)]?1:0)};
 const label=r=>r.err?'抓不到':r.st[1],sp=n=>/^[A-Za-z]/.test(n)?' ':'';
 /* ---- 骨架 ---- */
-$('labels').innerHTML=LANE.map(i=>`<a class="lb" id="l-${i}" href="${S[i].site}" target="_blank" rel="noreferrer">${E(S[i].name)}<small></small></a>`).join('');
+$('labels').innerHTML=LANE.map(i=>`<a class="lb" id="l-${i}" href="${S[i].site}" target="_blank" rel="noreferrer">${E(S[i].name)}<em>${E(S[i].full)}</em><small></small></a>`).join('');
 $('hours').innerHTML=[0,6,12,18].map(h=>`<span class="hr num" data-h="${h}">${h}</span>`).join('');
-$('dial').innerHTML=WALK.map(i=>`<a href="#s-${i}" id="d-${i}" style="--c:${HEX[i]}" aria-label="${E(S[i].name)}" title="${E(S[i].name)}"><i></i></a>`).join('');
-$('idx').innerHTML=WALK.map(i=>`<a href="#s-${i}" id="x-${i}" style="--c:${HEX[i]}"><i></i>${E(S[i].name)}<small></small></a>`).join('');
-$('steps').insertAdjacentHTML('beforeend',WALK.map(i=>`<article class="step site" data-k="${i}" id="s-${i}" style="--c:${HEX[i]}"><div class="panel"><p class="st"><i></i><b>讀取中</b><span></span></p><h2><a href="${S[i].site}" target="_blank" rel="noreferrer">${E(S[i].name)}</a></h2><p class="hd"></p><p class="mt"></p><a class="go" href="${S[i].site}" target="_blank" rel="noreferrer">打開${sp(S[i].name)}${E(S[i].name)}</a><details hidden><summary>先看摘要</summary><div class="bd" tabindex="0"></div></details></div></article>`).join(''));
+$('dial').innerHTML=WALK.map(i=>`<a href="#s-${i}" id="d-${i}" style="--c:${HEX[i]}" aria-label="${E(S[i].name)}，${E(S[i].full)}" title="${E(S[i].name)} ${E(S[i].full)}"><i></i></a>`).join('');
+$('idx').innerHTML=WALK.map(i=>`<a href="#s-${i}" id="x-${i}" style="--c:${HEX[i]}"><i></i>${E(S[i].name)}<em>${E(S[i].full)}</em><small></small></a>`).join('');
+$('steps').insertAdjacentHTML('beforeend',WALK.map(i=>`<article class="step site" data-k="${i}" id="s-${i}" style="--c:${HEX[i]}"><div class="panel"><p class="st"><i></i><b>讀取中</b><span></span></p><h2><a href="${S[i].site}" target="_blank" rel="noreferrer">${E(S[i].name)}<i>${E(S[i].en)}</i></a></h2><p class="fu">${E(S[i].full)}</p><p class="hd"></p><p class="mt"></p><a class="go" href="${S[i].site}" target="_blank" rel="noreferrer">打開${sp(S[i].name)}${E(S[i].name)}</a><details hidden><summary>先看摘要</summary><div class="bd" tabindex="0"></div></details></div></article>`).join(''));
 function fill(s){const r=R[s.id],b=$('s-'+s.id),q=x=>b.querySelector(x),n=days(r).reduce((a,v)=>a+v,0);b.classList.toggle('late',!!r.err||r.st[0]==='warn');
  q('.st b').textContent=label(r);q('.st span').textContent=r.err?s.cad:`${+r.date.slice(5,7)} 月 ${+r.date.slice(8)} 日，近 14 天更新 ${n} 次`;
  q('.hd').textContent=r.err?'讀不到這一站的索引。先按重新整理。還是不行，就直接打開原站看有沒有更新。':r.head||'這一期沒有標題';q('.hd').classList.toggle('long',(r.head||'').length>70);
@@ -26,7 +26,7 @@ function fill(s){const r=R[s.id],b=$('s-'+s.id),q=x=>b.querySelector(x),n=days(r
  const w=r.err||r.st[0]==='warn'?label(r):'';$('l-'+s.id).lastChild.textContent=w;$('x-'+s.id).lastChild.textContent=w||(r.st[0]==='due'?'昨天':'')}
 function verdict(){const d=SYS.filter(s=>R[s.id]),n=SYS.length,late=d.filter(s=>!R[s.id].err&&R[s.id].st[0]==='warn'),bad=d.filter(s=>R[s.id].err);
  $('verdict').textContent=d.length<n?`已讀到 ${d.length} 站，共 ${n} 站`:!late.length&&!bad.length?`${cn(n)}站都是最新的`:[`${n-late.length-bad.length} 站正常`,...late.map(s=>s.name+R[s.id].st[1]),...bad.map(s=>s.name+'抓不到')].join('，')}
-function kpi(){const b=KPI.bubble,w=KPI.tw,L=[];if(b){L.push(['綜合分數',num(b.v),b.zone]);L.push(['觸發器亮燈',`${b.lit}／${b.tot}`,'']);if(b.regime)L.push(['象限',b.regime.split('（')[0],(b.regime.split('（')[1]||'').replace('）',''),1])}if(w)L.push(['台股熱度',num(w.v),`匯流訊號報第 ${w.issue} 期`]);
+function kpi(){const b=KPI.bubble,w=KPI.tw,L=[];if(b){L.push(['綜合分數',num(b.v),b.zone]);L.push(['觸發器亮燈',`${b.lit}／${b.tot}`,'']);if(b.regime)L.push(['象限',b.regime.split('（')[0],(b.regime.split('（')[1]||'').replace('）',''),1])}if(w)L.push(['台股熱度',num(w.v),`合流第 ${w.issue} 期`]);
  $('kpi').innerHTML=L.map(x=>`<div><dt>${E(x[0])}</dt><dd class="${x[3]?'t':''}">${E(x[1])}</dd><small>${E(x[2]||'')}</small></div>`).join('')}
 async function brief(){try{const d=await J(BRIEF.site+'data/index.json'),e=(d.days||[])[0];if(!e)throw new Error('索引裡沒有任何一天');
   const h=T(e.headline||''),k=h.search(/[：:]/),st=state(BRIEF,e.date),a=k>5&&k<30?h.slice(0,k):h,c=a.split('，');
