@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
 <style>
 /* 門面＝一天的軌道。一圈是一個站，往下捲就是沿著 24 小時走一圈。
-   標題 Noto Serif TC 900、數字 Bodoni Moda、內文 Noto Sans TC；底色靛藍，顏色只給十個站 */
+   標題 Noto Serif TC 900、數字 Bodoni Moda、內文 Noto Sans TC；底色靛藍，顏色只給各站 */
 :root{--ink0:#0a0b34;--ink1:#1b1e68;--pap:#e6e7fb;--fg:#f0f0ff;--g:clamp(18px,4.2vw,72px);--d:"Noto Serif TC","Songti TC","PMingLiU",serif;--n:"Bodoni Moda","Didot","Noto Serif TC",serif;--b:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--ink0);color:var(--fg);font:400 16px/1.75 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.24em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -66,27 +66,27 @@ h1{font-size:clamp(33px,9.6vw,60px);max-width:none}.sub{font-size:15px;margin-to
 <body>
 <main>
 <section class="stage" id="top">
-<div class="view hero" id="view"><canvas id="gl" role="img" aria-label="十圈同心軌道，一圈是一個網站。亮點是每天更新的時間，光尾拖到現在。"></canvas>
-<nav id="labels" aria-label="十個站"></nav><div id="hours" aria-hidden="true"></div>
+<div class="view hero" id="view"><canvas id="gl" role="img" aria-label="十一圈同心軌道，一圈是一個網站。亮點是每天更新的時間，光尾拖到現在。"></canvas>
+<nav id="labels" aria-label="十一個站"></nav><div id="hours" aria-hidden="true"></div>
 <div class="tl" id="tl"><div><b class="num" id="tv">—</b><span id="tnote">市場溫度</span></div></div>
 <div class="clock" aria-hidden="true"><b class="num" id="ck">—</b><span id="cks">台北現在時間</span></div></div>
 <div class="steps" id="steps">
 <div class="step" data-k="hero"><header class="top"><span class="mark">日軌 <i>Orbit</i><small>每日網站總覽</small></span><nav><a href="#think">今天的判斷</a><a href="#s-podcast">逐站看</a><a href="#how">怎麼看</a><button id="rf" type="button">重新整理</button></nav></header>
 <h1 id="h1"><span>正在讀取今天的晨報</span></h1><p class="sub" id="sub"></p>
 <p class="meta0"><span id="verdict">讀取中</span><a href="https://gundamnboy.github.io/morning-brief/" target="_blank" rel="noreferrer">讀初光全文<span id="bdate"></span></a></p>
-<nav class="idx" id="idx" aria-label="十個站的清單"></nav></div>
+<nav class="idx" id="idx" aria-label="十一個站的清單"></nav></div>
 <div class="step think" data-k="core" id="think"><div class="panel"><h2>今天的判斷</h2><ol id="js"><li><span>讀取中</span></li></ol></div></div>
 </div>
 </section>
 <nav class="dial" id="dial" aria-label="跳到各站"></nav>
 <section class="lt" id="how"><div class="in"><h2>AI 泡沫，<br>走到哪裡。</h2><dl id="kpi"></dl></div>
 <div class="how"><div><h3>怎麼看這張圖</h3><p>一圈是一個站，轉一圈是 24 小時，正上方是零點。白點是平常更新的時間，光尾從那時拖到現在。每圈有 14 條細線，代表近 14 天，亮的那天有更新，最外面那條是今天。</p></div>
-<div><h3>什麼時候算落後</h3><p>每天更新的站，超過一天沒有新資料才算落後。測深在週二到週六早上更新，週日和週一不算。週更的站超過十天才算。</p></div>
+<div><h3>什麼時候算落後</h3><p>每天更新的站，超過一天沒有新資料才算落後。測深在週二到週六早上更新，地勢在週一到週五收盤後更新，週日和週一不算落後。週更的站超過十天才算。</p></div>
 <div><h3>資料從哪裡來</h3><p>開啟時讀各站自己的索引檔。<span id="read"></span>想看原本的卡片版，<a href="classic.html">開舊版門面</a>，資料相同。</p></div></div></section>
 </main>
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="orbit.js?v=6"></script>
-<script src="app.js?v=7"></script>
+<script src="orbit.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

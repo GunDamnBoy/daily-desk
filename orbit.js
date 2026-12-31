@@ -19,14 +19,14 @@ if(c!==on){on&&on.c.removeAttribute('aria-current');on=c;if(c){c.c.setAttribute(
 addEventListener('scroll',()=>{tk=tk||requestAnimationFrame(upd)},{passive:true});addEventListener('resize',()=>{end();upd()});end();upd()}
 function Orbit(cv,view,sites,opt){
 const T=THREE,P=Math.PI,calm=opt.calm,rd=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'}),sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,300);
-const R0=2.05,PIT=.63,BW=.5,AN=h=>h/24*2*P; // 0 點在正上方（-z），順時針
+const R0=2.05,PIT=6.3/sites.length,BW=PIT*.79, /* 站數變多時圈距收窄，整體大小不變 */AN=h=>h/24*2*P; // 0 點在正上方（-z），順時針
 const XY=(h,r,y)=>new T.Vector3(Math.sin(AN(h))*r,y||0,-Math.cos(AN(h))*r);
 sc.background=TexGrad(T,[[0,'#0a0b34'],[.45,'#12144c'],[1,'#1d2070']]);
 const VS='varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const add={transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,extensions:{derivatives:true}};
 const rings=sites.map((s,i)=>{const r=R0+i*PIT,g=new T.RingGeometry(r-.32,r+BW+.32,200,1),u={col:{value:new T.Color(s.col)},r0:{value:r},h0:{value:s.at},len:{value:0},t:{value:0},d:{value:new Float32Array(14)},on:{value:0},f:{value:0},seed:{value:i*.37}};
  const m=new T.Mesh(g,new T.ShaderMaterial({...add,uniforms:u,vertexShader:VS,fragmentShader:`varying vec2 p;uniform vec3 col;uniform float r0,h0,len,t,on,f,seed;uniform float d[14];
- void main(){float r=length(p),h=atan(p.x,p.y)/6.2831853*24.,g=mod(h-h0+48.,24.);float u=(r-r0)/${BW.toFixed(2)};
+ void main(){float r=length(p),h=atan(p.x,p.y)/6.2831853*24.,g=mod(h-h0+48.,24.);float u=(r-r0)/${BW.toFixed(4)};
  float lit=0.,x=u*14.,w=fwidth(x),k=floor(x);for(int i=0;i<14;i++){if(float(i)==k)lit=d[i];}
  float in1=step(0.,u)*step(u,1.),ln=1.-smoothstep(.14,.14+w*1.1,abs(fract(x)-.5));ln=mix(ln,.3,smoothstep(.45,1.1,w));
  float tail=len>0.?step(g,len)*pow(max(0.,1.-g/max(len,.01)),1.25):0.;

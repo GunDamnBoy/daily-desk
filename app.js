@@ -2,13 +2,13 @@
 "use strict";
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const HEX={advisory:'#4fb3e8',chart:'#ff7a1a',podcast:'#9b7cf0',bubble:'#ff8fab',convergence:'#ffd23f',research:'#17c284',equity:'#b8e04a',fear:'#ff4438',gauge:'#6f97ff',horizon:'#cfc4ea'};
-// 平常更新的時刻（小時）。泡沫監控由 GitHub 排隊執行，實際多落在上午 10 到 13 點，取 11 點
-const AT={podcast:3,fear:6.75,advisory:7.5,equity:7.5,horizon:10+43/60,bubble:11,chart:11.5,convergence:16,gauge:18+20/60,research:23};
-const WK={convergence:'每週一',research:'每週日',fear:'週二到週六'};
-const LANE=['advisory','horizon','podcast','convergence','chart','gauge','equity','bubble','research','fear']; // 內圈到外圈，錯開時刻相近的站
-const WALK=['podcast','fear','advisory','equity','horizon','bubble','chart','convergence','gauge','research']; // 往下捲的順序＝時刻順序
-const S=Object.fromEntries(SYS.map(s=>[s.id,s])),R={},cn=n=>n<=10?'零一二三四五六七八九十'[n]:String(n);
+const HEX={advisory:'#4fb3e8',chart:'#ff7a1a',podcast:'#9b7cf0',bubble:'#ff8fab',convergence:'#ffd23f',research:'#17c284',equity:'#b8e04a',fear:'#ff4438',gauge:'#6f97ff',horizon:'#cfc4ea',pulse:'#fff6e4'};
+// 平常更新的時刻（小時）。地勢由 GitHub 排隊執行，常晚幾小時。泡沫監控由 GitHub 排隊執行，實際多落在上午 10 到 13 點，取 11 點
+const AT={podcast:3,fear:6.75,advisory:7.5,equity:7.5,horizon:10+43/60,bubble:11,chart:11.5,convergence:16,gauge:18+20/60,pulse:18+43/60,research:23};
+const WK={convergence:'每週一',research:'每週日',fear:'週二到週六',pulse:'週一到週五'};
+const LANE=['advisory','horizon','podcast','pulse','convergence','chart','gauge','equity','bubble','research','fear']; // 內圈到外圈，錯開時刻相近的站
+const WALK=['podcast','fear','advisory','equity','horizon','bubble','chart','convergence','gauge','pulse','research']; // 往下捲的順序＝時刻順序
+const S=Object.fromEntries(SYS.map(s=>[s.id,s])),R={},cn=n=>n<=10?'零一二三四五六七八九十'[n]:n<20?'十'+'一二三四五六七八九'[n-11]:String(n);
 const now=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');return(+p[0]%24)+p[1]/60},hm=h=>{const m=Math.round(h*60);return`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
 const days=r=>{const t=TPE(new Date()),s=addDays(t,-13),h={};((r&&r.dates)||[]).forEach(x=>h[x]=1);return Array.from({length:14},(_,i)=>h[addDays(s,i)]?1:0)};
 const label=r=>r.err?'抓不到':r.st[1],sp=n=>/^[A-Za-z]/.test(n)?' ':'';
@@ -47,7 +47,7 @@ function scroll(){const y=scrollY,vh=$('view').clientHeight,c=st.map(e=>e.offset
  const j=Math.min(i+1,c.length-1),u=j===i?0:Math.min(1,Math.max(0,((y-c[i])/(c[j]-c[i])-.18)/.64)),k=st[u<.5?i:j].dataset.k;ob&&ob.go(st[i].dataset.k,st[j].dataset.k,u);
  $('dial').classList.toggle('show',!!S[k]&&y<$('how').offsetTop-vh*.55);
  if(k!==k0){k0=k;$('view').className='view '+(k==='hero'||k==='core'?k:'on');WALK.forEach(x=>$('d-'+x).classList.toggle('on',x===k));clock()}}
-function clock(){const s=S[k0],h=s?AT[s.id]:now();ob&&ob.time(h);$('cks').textContent=s?`${WK[s.id]||'每天'}更新${s.id==='bubble'?'，約略時間':''}`:'台北現在時間';$('ck').textContent=hm(h)}
+function clock(){const s=S[k0],h=s?AT[s.id]:now();ob&&ob.time(h);$('cks').textContent=s?`${WK[s.id]||'每天'}更新${s.id==='bubble'||s.id==='pulse'?'，約略時間':''}`:'台北現在時間';$('ck').textContent=hm(h)}
 setInterval(()=>{if(!S[k0])clock();SYS.forEach(s=>R[s.id]&&put(s))},30000);
 function lay(){const m=ob.mob(),hero=k0==='hero';
  if(hero&&!m){const b=LANE.map((id,i)=>{const e=$('l-'+id),p=ob.dot(i);return{e,x:p[0],y:p[1],w:e.offsetWidth}}).sort((a,b)=>a.y-b.y);b.forEach((q,i)=>{for(let j=0;j<i;j++){const o=b[j];if(q.x<o.x+o.w&&o.x<q.x+q.w&&q.y-o.y<21)q.y=o.y+21}});b.forEach(q=>{const l=q.x+q.w>ob.W()-6;q.e.style.transform=`translate(${l?q.x-q.w+4:q.x}px,${q.y}px)`})}

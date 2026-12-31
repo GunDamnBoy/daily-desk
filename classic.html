@@ -28,7 +28,7 @@ a{color:var(--emk)}
 .wrap{max-width:1180px;margin:0 auto}
 .top{background:var(--em);color:var(--emt)}
 .top a{color:var(--emt)}
-.s-advisory{--sc:#4fb3e8}.s-chart{--sc:#ff7a1a}.s-podcast{--sc:#9b7cf0}.s-bubble{--sc:#ff8fab}.s-convergence{--sc:#ffd23f}.s-research{--sc:#00a86b}.s-equity{--sc:#b8e04a}.s-fear{--sc:#e63946}.s-gauge{--sc:#5b86ff}.s-horizon{--sc:#cfc4ea}
+.s-advisory{--sc:#4fb3e8}.s-chart{--sc:#ff7a1a}.s-podcast{--sc:#9b7cf0}.s-bubble{--sc:#ff8fab}.s-convergence{--sc:#ffd23f}.s-research{--sc:#00a86b}.s-equity{--sc:#b8e04a}.s-fear{--sc:#e63946}.s-gauge{--sc:#5b86ff}.s-horizon{--sc:#cfc4ea}.s-pulse{--sc:#e9dfc9}
 .sw{display:inline-block;width:.8em;height:.8em;background:var(--sc);border:1px solid currentColor;margin-right:6px;vertical-align:-1px}
 .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;font-weight:500}
 .meta-row .sp{flex:1}
@@ -151,7 +151,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
   </section>
   <div class="hero">
     <div>
-      <h2 class="vh" id="verdict">正在讀取十個站的索引…</h2>
+      <h2 class="vh" id="verdict">正在讀取十一個站的索引…</h2>
       <p class="lead" id="verdict-sub">只讀各站索引檔，不載當日全文。要讀內文，點卡片進原站。</p>
     </div>
     <div class="fresh" aria-label="近 14 天各站更新紀錄">
@@ -166,7 +166,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 
 <main class="band">
 <div class="wrap">
-  <h2>十個站的最新一期</h2>
+  <h2>十一個站的最新一期</h2>
   <p class="sub">卡片順序固定。狀態標籤：今天、昨天的、落後 N 天、抓不到。</p>
   <div class="grid" id="grid"></div>
 </div>
@@ -174,8 +174,9 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 
 <footer class="band note">
 <div class="wrap">
-  <p><b>這一頁怎麼運作。</b>載入時去抓十個站自己的索引檔（advisory／chart／podcast／research／equity／fear／gauge／horizon 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
+  <p><b>這一頁怎麼運作。</b>載入時去抓十一個站自己的索引檔（advisory／chart／podcast／research／equity／fear／gauge／horizon 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
   <p><b>頁首是初光（市場重點晨報）。</b>讀 morning-brief 的 <code>data/index.json</code>，只取標題、市場溫度和五條判斷。晨報每天 09:00 後更新，09:00 前顯示「昨天的」是正常的。</p>
+  <p><b>地勢在台股收盤後更新。</b>週一到週五傍晚起排隊執行，常到深夜或隔天早上才完成，索引在 <code>data/public/index.json</code>。</p>
   <p><b>測深只在交易日更新。</b>台北時間週二到週六 06:45 更新（美股收盤後），所以「落後」只算這五天：週日和週一顯示「最新」，更新日早上 06:45 前顯示「前一交易日」，都是正常的。</p>
   <p><b>每次抓都加時間戳。</b>GitHub Pages 的 CDN 會回舊檔——2026/8/25 實測：不加時間戳，chart 的索引回 08-21、bubble 回 08-17；加了才拿到真正的 08-24 與 08-25。</p>
   <p><b>抓不到會紅框寫明原因。</b>不靜默留白，因為「沒抓到」跟「那天本來就沒更新」是兩件事。</p>
@@ -371,6 +372,20 @@ var SYS=[
      return {date:d.updated.slice(0,10), dates:dates(d.days), head:d.headline?"過去一年，"+T(d.headline):"",
        meta:["警戒線亮 "+lit.length+" / "+(d.lines||6), "執法第 "+(d.stage||"—")+" 階（共 5 階）", bad>0?bad+" 個來源沿用舊值":"來源正常"].join(" · "), tags:lit,
        detail: sec("主要讀數（海空活動是近 28 日平均）",tb)+sec("定位干擾",'<div class="sk">'+(d.gps?"台灣周邊有 "+E(d.gps)+" 格受到干擾。":"台灣周邊沒有受到干擾的格子。")+"</div>")+(left!=null&&left>=0?sec("倒數",'<div class="sk">美中貿易休兵還有 '+left+" 天到期。</div>"):"")};
+   }},
+ { id:"pulse", name:"地勢｜台股成交地圖", cad:"週一到五收盤後", cadence:"weekday",
+   site:"https://gundamnboy.github.io/tw-pulse/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/tw-pulse/data/public/index.json");
+     var e=(d.days||[])[0], h=d.hero||{}; if(!e||!d.updated) throw new Error("索引裡沒有任何一天");
+     var c=function(v){return v==null?"—":Number(v).toLocaleString("en-US");};
+     var p=function(v){return v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%";};
+     var md=function(s){return +s.slice(5,7)+" 月 "+(+s.slice(8,10))+" 日";};
+     var tb=h.up==null?"":"<table>"+[["全市場成交",h.total>=1e4?(h.total/1e4).toFixed(1)+" 兆元":c(Math.round(h.total))+" 億元"],["上漲",c(h.up)+" 家"],["下跌",c(h.dn)+" 家"],["最強："+E(h.best.name),p(h.best.chg)],["最弱："+E(h.worst.name),p(h.worst.chg)],["前二十大成交占比",h.top20+"%"]].map(function(r){
+       return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+"</td></tr>";}).join("")+"</table>";
+     return {date:TPE(new Date(d.updated)), dates:dates(d.days), head:T(h.headline||e.headline||""),
+       meta:[md(h.date||e.date)+"收盤", h.up==null?null:"漲 "+c(h.up)+" 家，跌 "+c(h.dn)+" 家"].filter(Boolean).join(" · "), tags:null,
+       detail:sec("當天行情",tb)+sec("上櫃法人",'<div class="sk">'+E(e.summary||"")+"</div>")+((e.missing||[]).length?sec("還沒接上的資料",'<div class="sk">'+E(e.missing.join("、"))+"。</div>"):"")};
    }}
 ];
 
@@ -465,7 +480,7 @@ function verdict(){
     if(r.err) bad.push(s.name.split("｜")[0]); else if(r.st[0]==="warn") late.push(s.name.split("｜")[0]+"落後 "+gap(r.date,TPE(new Date()))+" 天"); else ok.push(s.name.split("｜")[0]);});
   var done=ok.length+late.length+bad.length;
   var h=done<n? "已讀到 "+done+" / "+n+" 站…" :
-    (late.length+bad.length===0? "十站都是最新的" : ok.length+" 站正常，"+late.concat(bad.map(function(x){return x+"抓不到";})).join("、"));
+    (late.length+bad.length===0? "十一站都是最新的" : ok.length+" 站正常，"+late.concat(bad.map(function(x){return x+"抓不到";})).join("、"));
   var el=document.getElementById("verdict"); el.textContent="";
   if(done===n&&late.length+bad.length>0){
     el.appendChild(document.createTextNode(ok.length+" 站正常"));

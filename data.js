@@ -186,6 +186,20 @@ var SYS=[
      return {date:d.updated.slice(0,10), dates:dates(d.days), head:d.headline?"過去一年，"+T(d.headline):"",
        meta:["警戒線亮 "+lit.length+" / "+(d.lines||6), "執法第 "+(d.stage||"—")+" 階（共 5 階）", bad>0?bad+" 個來源沿用舊值":"來源正常"].join(" · "), tags:lit,
        detail: sec("主要讀數（海空活動是近 28 日平均）",tb)+sec("定位干擾",'<div class="sk">'+(d.gps?"台灣周邊有 "+E(d.gps)+" 格受到干擾。":"台灣周邊沒有受到干擾的格子。")+"</div>")+(left!=null&&left>=0?sec("倒數",'<div class="sk">美中貿易休兵還有 '+left+" 天到期。</div>"):"")};
+   }},
+ { id:"pulse", name:"地勢", en:"Relief", full:"台股成交地圖", cad:"週一到五收盤後", cadence:"weekday",
+   site:"https://gundamnboy.github.io/tw-pulse/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/tw-pulse/data/public/index.json");
+     var e=(d.days||[])[0], h=d.hero||{}; if(!e||!d.updated) throw new Error("索引裡沒有任何一天");
+     var c=function(v){return v==null?"—":Number(v).toLocaleString("en-US");};
+     var p=function(v){return v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%";};
+     var md=function(s){return +s.slice(5,7)+" 月 "+(+s.slice(8,10))+" 日";};
+     var tb=h.up==null?"":"<table>"+[["全市場成交",h.total>=1e4?(h.total/1e4).toFixed(1)+" 兆元":c(Math.round(h.total))+" 億元"],["上漲",c(h.up)+" 家"],["下跌",c(h.dn)+" 家"],["最強："+E(h.best.name),p(h.best.chg)],["最弱："+E(h.worst.name),p(h.worst.chg)],["前二十大成交占比",h.top20+"%"]].map(function(r){
+       return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+"</td></tr>";}).join("")+"</table>";
+     return {date:TPE(new Date(d.updated)), dates:dates(d.days), head:T(h.headline||e.headline||""),
+       meta:[md(h.date||e.date)+"收盤", h.up==null?null:"漲 "+c(h.up)+" 家，跌 "+c(h.dn)+" 家"].filter(Boolean).join(" · "), tags:null,
+       detail:sec("當天行情",tb)+sec("上櫃法人",'<div class="sk">'+E(e.summary||"")+"</div>")+((e.missing||[]).length?sec("還沒接上的資料",'<div class="sk">'+E(e.missing.join("、"))+"。</div>"):"")};
    }}
 ];
 
