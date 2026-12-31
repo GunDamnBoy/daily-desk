@@ -23,7 +23,7 @@ function fill(s){const r=R[s.id],b=$('s-'+s.id),q=x=>b.querySelector(x),n=days(r
  q('.hd').textContent=r.err?'讀不到這一站的索引。先按重新整理。還是不行，就直接打開原站看有沒有更新。':r.head||'這一期沒有標題';q('.hd').classList.toggle('long',(r.head||'').length>70);
  q('.mt').innerHTML=(r.err?[r.msg]:(r.meta||'').split(' · ').filter(Boolean)).map(x=>`<span>${E(x)}</span>`).join('');
  const d=q('details'),tg=(r.tags||[]).filter(Boolean),x=(tg.length?sec('主題',chips(tg)):'')+(r.detail||'');d.hidden=!x||!!r.err;q('.bd').innerHTML=x;
- const w=r.err||r.st[0]==='warn'?label(r):'';$('l-'+s.id).lastChild.textContent=w;$('x-'+s.id).lastChild.textContent=w||(r.st[0]==='due'?'昨天':'')}
+ const w=r.err||r.st[0]==='warn'?label(r):'';$('l-'+s.id).lastChild.textContent=w;$('x-'+s.id).lastChild.textContent=w||(r.st[0]==='due'?'昨天更新':'')}
 function verdict(){const d=SYS.filter(s=>R[s.id]),n=SYS.length,late=d.filter(s=>!R[s.id].err&&R[s.id].st[0]==='warn'),bad=d.filter(s=>R[s.id].err);
  $('verdict').textContent=d.length<n?`已讀到 ${d.length} 站，共 ${n} 站`:!late.length&&!bad.length?`${cn(n)}站都是最新的`:[`${n-late.length-bad.length} 站正常`,...late.map(s=>s.name+R[s.id].st[1]),...bad.map(s=>s.name+'抓不到')].join('，')}
 function kpi(){const b=KPI.bubble,w=KPI.tw,L=[];if(b){L.push(['綜合分數',num(b.v),b.zone]);L.push(['觸發器亮燈',`${b.lit}／${b.tot}`,'']);if(b.regime)L.push(['象限',b.regime.split('（')[0],(b.regime.split('（')[1]||'').replace('）',''),1])}if(w)L.push(['台股熱度',num(w.v),`合流第 ${w.issue} 期`]);
