@@ -2,12 +2,10 @@
 "use strict";
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const HEX={advisory:'#4fb3e8',chart:'#ff7a1a',podcast:'#9b7cf0',bubble:'#ff8fab',convergence:'#ffd23f',research:'#17c284',equity:'#b8e04a',fear:'#ff4438',gauge:'#6f97ff',horizon:'#cfc4ea',pulse:'#fff6e4'};
 // 平常更新的時刻（小時）。地勢由 GitHub 排隊執行，常晚幾小時。泡沫監控由 GitHub 排隊執行，實際多落在上午 10 到 13 點，取 11 點
 const AT={podcast:3,fear:6.75,advisory:7.5,equity:7.5,horizon:10+43/60,bubble:11,chart:11.5,convergence:16,gauge:18+20/60,pulse:18+43/60,research:23};
 const WK={convergence:'每週一',research:'每週日',fear:'週二到週六',pulse:'週一到週五'};
 const LANE=['advisory','horizon','podcast','pulse','convergence','chart','gauge','equity','bubble','research','fear']; // 內圈到外圈，錯開時刻相近的站
-const WALK=['podcast','fear','advisory','equity','horizon','bubble','chart','convergence','gauge','pulse','research']; // 往下捲的順序＝時刻順序
 const S=Object.fromEntries(SYS.map(s=>[s.id,s])),R={},cn=n=>n<=10?'零一二三四五六七八九十'[n]:n<20?'十'+'一二三四五六七八九'[n-11]:String(n);
 const now=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');return(+p[0]%24)+p[1]/60},hm=h=>{const m=Math.round(h*60);return`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
 const days=r=>{const t=TPE(new Date()),s=addDays(t,-13),h={};((r&&r.dates)||[]).forEach(x=>h[x]=1);return Array.from({length:14},(_,i)=>h[addDays(s,i)]?1:0)};

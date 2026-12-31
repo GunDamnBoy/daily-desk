@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日軌 Orbit｜主畫面版</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="日軌">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0b34">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&family=Noto+Sans+TC:wght@500&display=swap" rel="stylesheet">
+<style>
+/* 外殼只管三件事：換站、返回、把站外連結交給瀏覽器。各站內容在 iframe 裡，一個字都不改 */
+:root{--ink:#0a0b34;--c:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--ink);color:#f0f0ff;font:500 15px/1.5 "Noto Sans TC","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);transition:background .35s;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.fr{position:relative;flex:1;min-height:0;background:var(--ink)}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:1;transition:opacity .25s}
+.wait iframe{opacity:0}
+.sp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px 34px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;pointer-events:none}
+.wait .sp{visibility:visible;opacity:1;pointer-events:auto}
+.sp i{width:46px;height:5px;background:var(--c);margin-bottom:20px}
+.wait .sp i{animation:run 1.1s ease-in-out infinite alternate}@keyframes run{from{width:22px}to{width:96px}}
+.sp b{font:900 clamp(56px,19vw,96px)/1.05 "Noto Serif TC","Songti TC",serif;letter-spacing:-.04em}
+.sp em{font:500 30px/1.2 "Bodoni Moda",Didot,serif;font-optical-sizing:none;font-variation-settings:"opsz" 13;margin-top:4px}
+.sp p{margin-top:12px;min-height:1.5em}
+.sp button{align-self:flex-start;margin-top:14px;min-height:48px;padding:0 24px;border:0;background:#f0f0ff;color:var(--ink);font:inherit;font-weight:700}
+.sp button[hidden]{display:none}
+nav{flex:none;display:flex;align-items:stretch;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 12px));background:var(--ink);border-top:1px solid rgba(240,240,255,.2);transition:background .35s}
+#bk{flex:none;width:50px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0}
+#bk svg{width:22px;height:22px}#bk:disabled{opacity:.28}
+ul{list-style:none;padding:0 14px 0 0;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;flex:1;min-width:0}
+ul::-webkit-scrollbar{display:none}li{flex:none}
+/* 日軌固定在最左邊，隨時一點就回總覽 */
+li:first-child{position:sticky;left:0;z-index:2;background:var(--ink);border-right:1px solid rgba(240,240,255,.2);margin-right:4px;transition:background .35s}
+ul{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}ul.end{-webkit-mask-image:none;mask-image:none}
+li button{height:52px;padding:0 13px;border:0;background:none;color:inherit;font:900 17px/1 "Noto Serif TC","Songti TC",serif;letter-spacing:-.02em;white-space:nowrap;position:relative;opacity:.74}
+li button::before{content:"";position:absolute;left:13px;right:13px;top:-1px;height:4px;background:var(--k);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+li button[aria-current]{opacity:1}li button[aria-current]::before{transform:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="wait">
+<div class="fr"><iframe id="f" title="網站內容"></iframe>
+<div class="sp" id="sp"><i></i><b id="nm">日軌</b><em id="en">Orbit</em><p id="ms" role="status"></p><button id="rt" type="button" hidden>再試一次</button></div></div>
+<nav aria-label="切換網站"><button id="bk" type="button" aria-label="返回上一頁" disabled><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M14 3 6 11l8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><ul id="tabs"></ul></nav>
+<script src="../data.js?v=8"></script>
+<script>
+"use strict";
+{
+const $=i=>document.getElementById(i),f=$('f'),B=document.body,HOST=location.origin;
+// 狀態列的字固定是白色，所以上下兩條用各站的深色
+const INK={home:'#0a0b34',brief:'#0e3b3d',advisory:'#02192a',chart:'#4a1d02',podcast:'#14073b',research:'#003d28',convergence:'#3d2f00',gauge:'#071a63',horizon:'#19040c',fear:'#3d0a0c',bubble:'#2b052f',equity:'#1f2a08',pulse:'#1d2226',tidemark:'#09303a'};
+const S=[{id:'home',name:'日軌',en:'Orbit',full:'每日網站總覽',site:new URL('../',location.href).href,col:'#f0f0ff'},{...BRIEF,col:'#7fd6cf'},...WALK.map(i=>({...SYS.find(s=>s.id===i),col:HEX[i]}))];
+const dir=u=>new URL(u).pathname.split('/')[1],home=s=>new URL(s.site).pathname,who=u=>S.find(s=>u.origin===HOST&&dir(s.site)===u.pathname.split('/')[1]);
+let cur=null,depth=-1,timer=0,hid=0;
+$('tabs').innerHTML=S.map(s=>`<li><button type="button" id="t-${s.id}" style="--k:${s.col}" aria-label="${E(s.name)}，${E(s.full)}">${E(s.name)}</button></li>`).join('');
+function paint(s){if(cur===s)return;cur=s;const k=INK[s.id]||'#0a0b34';B.parentNode.style.setProperty('--ink',k);B.parentNode.style.setProperty('--c',s.col);document.querySelector('meta[name=theme-color]').content=k;
+ $('nm').textContent=s.name;$('en').textContent=s.en;S.forEach(x=>{const b=$('t-'+x.id);x===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ const l=$('t-'+s.id).parentNode,u=$('tabs');u.scrollTo({left:s===S[0]?0:l.offsetLeft-u.offsetLeft-(u.clientWidth+$('t-home').offsetWidth-l.offsetWidth)/2,behavior:depth<0?'auto':'smooth'})}
+function wait(){B.classList.add('wait');$('ms').textContent=cur?cur.full:'';$('rt').hidden=true;clearTimeout(timer);timer=setTimeout(()=>stuck(),12000)}
+function stuck(){B.classList.add('wait');$('ms').textContent=navigator.onLine?'這一站開不起來。':'現在沒有網路。';$('rt').hidden=false}
+const win=()=>{try{return f.contentWindow.location.href&&f.contentWindow}catch(e){return null}};
+function open(url,s){if(s)paint(s);wait();const w=win();if(depth<0||!w)f.src=url;else w.location.href=url}
+const file=u=>/\.(pdf|docx?|xlsx?|pptx?|csv|json|zip|png|jpe?g|mp[34])$/i.test(u.pathname);
+function hook(w){const d=w.document;
+ d.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||a.hasAttribute('download'))return;let u;try{u=new URL(a.href)}catch(x){return}
+  if(!/^https?:$/.test(u.protocol))return;const s=who(u);
+  if(s&&!file(u)){const l=w.location;if(u.pathname===l.pathname&&u.search===l.search&&u.hash){if(a.target==='_blank'){e.preventDefault();l.hash=u.hash}return}e.preventDefault();open(u.href,s)}
+  else{e.preventDefault();window.open(u.href,'_blank','noopener')}});
+ w.addEventListener('pagehide',()=>{if(!B.classList.contains('wait'))wait()})}
+f.addEventListener('load',()=>{clearTimeout(timer);const w=win();if(!w||w.location.href==='about:blank'||!w.document.body){if(depth>=0||f.src)stuck();return}
+ const n=w.performance.getEntriesByType('navigation')[0],t=n&&n.type;depth=t==='back_forward'?Math.max(0,depth-1):t==='reload'?Math.max(0,depth):depth+1;
+ $('bk').disabled=depth<1;const s=who(new URL(w.location.href));if(s)paint(s);hook(w);B.classList.remove('wait')});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=S.find(x=>'t-'+x.id===b.id),w=win();
+ if(w&&s===cur&&w.location.pathname===home(s)&&!B.classList.contains('wait')){w.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}open(s.site,s)});
+const ed=()=>{const u=$('tabs');u.classList.toggle('end',u.scrollLeft+u.clientWidth>=u.scrollWidth-6)};$('tabs').addEventListener('scroll',ed,{passive:true});addEventListener('resize',ed);ed();
+$('bk').addEventListener('click',()=>{const w=win();w?w.history.back():history.back()});
+$('rt').addEventListener('click',()=>{wait();const w=win();w&&w.location.href!=='about:blank'?w.location.reload():f.src=cur.site});
+addEventListener('online',()=>{if(!$('rt').hidden)$('rt').click()});
+// 隔了三小時以上再打開，重新讀一次，免得看到早上的內容
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>108e5){const w=win();if(w){wait();w.location.reload()}}});
+open(S[0].site,S[0]);
+}
+</script>
+</body>
+</html>
