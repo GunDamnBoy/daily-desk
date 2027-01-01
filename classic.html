@@ -28,7 +28,7 @@ a{color:var(--emk)}
 .wrap{max-width:1180px;margin:0 auto}
 .top{background:var(--em);color:var(--emt)}
 .top a{color:var(--emt)}
-.s-advisory{--sc:#4fb3e8}.s-chart{--sc:#ff7a1a}.s-podcast{--sc:#9b7cf0}.s-bubble{--sc:#ff8fab}.s-convergence{--sc:#ffd23f}.s-research{--sc:#00a86b}.s-equity{--sc:#b8e04a}.s-fear{--sc:#e63946}.s-gauge{--sc:#5b86ff}.s-horizon{--sc:#cfc4ea}.s-pulse{--sc:#e9dfc9}
+.s-advisory{--sc:#4fb3e8}.s-chart{--sc:#ff7a1a}.s-podcast{--sc:#9b7cf0}.s-bubble{--sc:#ff8fab}.s-convergence{--sc:#ffd23f}.s-research{--sc:#00a86b}.s-equity{--sc:#b8e04a}.s-fear{--sc:#e63946}.s-gauge{--sc:#5b86ff}.s-horizon{--sc:#cfc4ea}.s-pulse{--sc:#e9dfc9}.s-tidemark{--sc:#dfb584}
 .sw{display:inline-block;width:.8em;height:.8em;background:var(--sc);border:1px solid currentColor;margin-right:6px;vertical-align:-1px}
 .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;font-weight:500}
 .meta-row .sp{flex:1}
@@ -151,7 +151,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
   </section>
   <div class="hero">
     <div>
-      <h2 class="vh" id="verdict">正在讀取十一個站的索引…</h2>
+      <h2 class="vh" id="verdict">正在讀取十二個站的索引…</h2>
       <p class="lead" id="verdict-sub">只讀各站索引檔，不載當日全文。要讀內文，點卡片進原站。</p>
     </div>
     <div class="fresh" aria-label="近 14 天各站更新紀錄">
@@ -166,7 +166,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 
 <main class="band">
 <div class="wrap">
-  <h2>十一個站的最新一期</h2>
+  <h2>十二個站的最新一期</h2>
   <p class="sub">卡片順序固定。狀態標籤：今天、昨天的、落後 N 天、抓不到。</p>
   <div class="grid" id="grid"></div>
 </div>
@@ -174,7 +174,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 
 <footer class="band note">
 <div class="wrap">
-  <p><b>這一頁怎麼運作。</b>載入時去抓十一個站自己的索引檔（advisory／chart／podcast／research／equity／fear／gauge／horizon 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
+  <p><b>這一頁怎麼運作。</b>載入時去抓十二個站自己的索引檔（advisory／chart／podcast／research／equity／fear／gauge／horizon 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
   <p><b>頁首是初光（市場重點晨報）。</b>讀 morning-brief 的 <code>data/index.json</code>，只取標題、市場溫度和五條判斷。晨報每天 09:00 後更新，09:00 前顯示「昨天的」是正常的。</p>
   <p><b>地勢在台股收盤後更新。</b>週一到週五傍晚起排隊執行，常到深夜或隔天早上才完成，索引在 <code>data/public/index.json</code>。</p>
   <p><b>測深只在交易日更新。</b>台北時間週二到週六 06:45 更新（美股收盤後），所以「落後」只算這五天：週日和週一顯示「最新」，更新日早上 06:45 前顯示「前一交易日」，都是正常的。</p>
@@ -386,6 +386,19 @@ var SYS=[
      return {date:TPE(new Date(d.updated)), dates:dates(d.days), head:T(h.headline||e.headline||""),
        meta:[md(h.date||e.date)+"收盤", h.up==null?null:"漲 "+c(h.up)+" 家，跌 "+c(h.dn)+" 家"].filter(Boolean).join(" · "), tags:null,
        detail:sec("當天行情",tb)+sec("上櫃法人",'<div class="sk">'+E(e.summary||"")+"</div>")+((e.missing||[]).length?sec("還沒接上的資料",'<div class="sk">'+E(e.missing.join("、"))+"。</div>"):"")};
+   }},
+ { id:"tidemark", name:"潮信｜資金景氣預測", cad:"每天 08:00", cadence:"daily",
+   site:"https://gundamnboy.github.io/tidemark/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/tidemark/data/index.json");
+     var h=d.hero; if(!h||!d.updated) throw new Error("索引裡沒有首屏資料");
+     var p=function(v,n){return Number(v).toFixed(n==null?0:n).replace("-","−")+"%";};
+     var mo=function(s){return s.slice(0,4)+" 年 "+(+s.slice(5,7))+" 月";};
+     var tb="<table>"+[["台灣出口年增，現在",p(h.export.now)],[mo(h.export.target)+"估計",p(h.export.est)],["估計範圍",p(h.export.low)+" ～ "+p(h.export.high)],["聯準會利率，現在",p(h.fed.now,2)],[mo(h.fed.target)+"估計",p(h.fed.est,2)],[mo(h.cpi.target)+"美國 CPI 月增估計",p(h.cpi.est,1)]].map(function(r){
+       return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+"</td></tr>";}).join("")+"</table>";
+     return {date:d.updated.slice(0,10), dates:dates(d.days), head:T(h.title),
+       meta:["資金"+d.funding_state,"聯準會"+d.fed_state,"市場震盪"+d.vol_state,d.sources_ok?null:"部分資料待補"].filter(Boolean).join(" · "), tags:null,
+       detail:sec("重點",'<div class="sk">'+E(h.copy)+"</div>")+sec("預測",tb)};
    }}
 ];
 
@@ -480,7 +493,7 @@ function verdict(){
     if(r.err) bad.push(s.name.split("｜")[0]); else if(r.st[0]==="warn") late.push(s.name.split("｜")[0]+"落後 "+gap(r.date,TPE(new Date()))+" 天"); else ok.push(s.name.split("｜")[0]);});
   var done=ok.length+late.length+bad.length;
   var h=done<n? "已讀到 "+done+" / "+n+" 站…" :
-    (late.length+bad.length===0? "十一站都是最新的" : ok.length+" 站正常，"+late.concat(bad.map(function(x){return x+"抓不到";})).join("、"));
+    (late.length+bad.length===0? "十二站都是最新的" : ok.length+" 站正常，"+late.concat(bad.map(function(x){return x+"抓不到";})).join("、"));
   var el=document.getElementById("verdict"); el.textContent="";
   if(done===n&&late.length+bad.length>0){
     el.appendChild(document.createTextNode(ok.length+" 站正常"));

@@ -200,12 +200,25 @@ var SYS=[
      return {date:TPE(new Date(d.updated)), dates:dates(d.days), head:T(h.headline||e.headline||""),
        meta:[md(h.date||e.date)+"收盤", h.up==null?null:"漲 "+c(h.up)+" 家，跌 "+c(h.dn)+" 家"].filter(Boolean).join(" · "), tags:null,
        detail:sec("當天行情",tb)+sec("上櫃法人",'<div class="sk">'+E(e.summary||"")+"</div>")+((e.missing||[]).length?sec("還沒接上的資料",'<div class="sk">'+E(e.missing.join("、"))+"。</div>"):"")};
+   }},
+ { id:"tidemark", name:"潮信", en:"Tidemark", full:"資金景氣預測", cad:"每天 08:00", cadence:"daily",
+   site:"https://gundamnboy.github.io/tidemark/",
+   load:async function(){
+     var d=await J("https://gundamnboy.github.io/tidemark/data/index.json");
+     var h=d.hero; if(!h||!d.updated) throw new Error("索引裡沒有首屏資料");
+     var p=function(v,n){return Number(v).toFixed(n==null?0:n).replace("-","−")+"%";};
+     var mo=function(s){return s.slice(0,4)+" 年 "+(+s.slice(5,7))+" 月";};
+     var tb="<table>"+[["台灣出口年增，現在",p(h.export.now)],[mo(h.export.target)+"估計",p(h.export.est)],["估計範圍",p(h.export.low)+" ～ "+p(h.export.high)],["聯準會利率，現在",p(h.fed.now,2)],[mo(h.fed.target)+"估計",p(h.fed.est,2)],[mo(h.cpi.target)+"美國 CPI 月增估計",p(h.cpi.est,1)]].map(function(r){
+       return "<tr><td>"+r[0]+'</td><td class="n">'+r[1]+"</td></tr>";}).join("")+"</table>";
+     return {date:d.updated.slice(0,10), dates:dates(d.days), head:T(h.title),
+       meta:["資金"+d.funding_state,"聯準會"+d.fed_state,"市場震盪"+d.vol_state,d.sources_ok?null:"部分資料待補"].filter(Boolean).join(" · "), tags:null,
+       detail:sec("重點",'<div class="sk">'+E(h.copy)+"</div>")+sec("預測",tb)};
    }}
 ];
 
 /* 門面與主畫面版共用：各站顏色、依更新時刻排的順序 */
-var HEX={advisory:'#4fb3e8',chart:'#ff7a1a',podcast:'#9b7cf0',bubble:'#ff8fab',convergence:'#ffd23f',research:'#17c284',equity:'#b8e04a',fear:'#ff4438',gauge:'#6f97ff',horizon:'#cfc4ea',pulse:'#fff6e4'};
-var WALK=['podcast','fear','advisory','equity','horizon','bubble','chart','convergence','gauge','pulse','research'];
+var HEX={advisory:'#4fb3e8',chart:'#ff7a1a',podcast:'#9b7cf0',bubble:'#ff8fab',convergence:'#ffd23f',research:'#17c284',equity:'#b8e04a',fear:'#ff4438',gauge:'#6f97ff',horizon:'#cfc4ea',pulse:'#fff6e4',tidemark:'#dfb584'};
+var WALK=['podcast','fear','advisory','equity','tidemark','horizon','bubble','chart','convergence','gauge','pulse','research'];
 var BRIEF={id:"brief",name:"初光",en:"First Light",full:"市場重點晨報",cadence:"daily",site:"https://gundamnboy.github.io/morning-brief/"};
 var JST={up:["加強","up"],turn:["轉向","turn"],div:["背離","div"],new:["新增","new"],down:["減弱","down"]};
 var clamp=function(x){x=Number(x);return isNaN(x)?0:Math.max(0,Math.min(100,x));};
