@@ -220,6 +220,7 @@ function pct(v){
 function dates(a){ return (a||[]).map(function(x){return x.date;}).filter(Boolean); }
 
 var KPI={};
+var KINDS={timeseries:"走勢圖",grouped_bar:"長條圖",scatter:"散點圖",heatmap:"熱力圖",waterfall:"瀑布圖",range_area:"區間圖",gauge:"儀表圖"},DIMS={L1:"市場與情緒",L2:"資金與信用",L3:"基本面兌現"};
 var SYS=[
  { id:"advisory", name:"星圖｜財經新聞日報", cad:"每日 07:30", cadence:"daily",
    site:"https://gundamnboy.github.io/advisory-rewrite/",
@@ -245,7 +246,7 @@ var SYS=[
      var e=(d.days||[])[0]; if(!e) throw new Error("索引裡沒有任何一天");
      var m=[]; if(e.charts!=null)m.push(e.charts+" 張圖"); if(d.updatedLabel)m.push(d.updatedLabel);
      return {date:e.date, dates:dates(d.days), head:T(e.headline), meta:m.join(" · "), tags:e.themes,
-       detail: sec("圖種",chips(e.kinds))};
+       detail: sec("圖種",chips((e.kinds||[]).map(function(k){return KINDS[k]||k;})))};
    }},
  { id:"podcast", name:"弦外｜財經節目日報", cad:"每日 03:00", cadence:"daily",
    site:"https://gundamnboy.github.io/podcast-knowledge-digest/",
@@ -286,7 +287,7 @@ var SYS=[
      var arr=d.issues||d.days||[], e=arr[0]; if(!e) throw new Error("索引裡沒有任何一期");
      var dims=e.dims||{};
      var dt=Object.keys(dims).length? "<table>"+Object.keys(dims).map(function(k){
-       return "<tr><td>"+E(k)+'</td><td class="n">'+num(dims[k])+"</td></tr>";}).join("")+"</table>":"";
+       return "<tr><td>"+E(DIMS[k]||k)+'</td><td class="n">'+num(dims[k])+"</td></tr>";}).join("")+"</table>":"";
      var q=e.quadrant||{};
      var qt="<table>"+
        "<tr><td>台股熱度</td><td class=\"n\">"+num(e.twHeat)+"</td></tr>"+

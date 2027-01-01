@@ -15,7 +15,7 @@ $('labels').innerHTML=LANE.map(i=>`<a class="lb" id="l-${i}" href="${S[i].site}"
 $('hours').innerHTML=[0,6,12,18].map(h=>`<span class="hr num" data-h="${h}">${h}</span>`).join('');
 $('dial').innerHTML=WALK.map(i=>`<a href="#s-${i}" id="d-${i}" style="--c:${HEX[i]}" aria-label="${E(S[i].name)}，${E(S[i].full)}" title="${E(S[i].name)} ${E(S[i].full)}"><i></i></a>`).join('');
 $('idx').innerHTML=WALK.map(i=>`<a href="#s-${i}" id="x-${i}" style="--c:${HEX[i]}"><i></i>${E(S[i].name)}<em>${E(S[i].full)}</em><small></small></a>`).join('');
-$('steps').insertAdjacentHTML('beforeend',WALK.map(i=>`<article class="step site" data-k="${i}" id="s-${i}" style="--c:${HEX[i]}"><div class="panel"><p class="st"><i></i><b>讀取中</b><span></span></p><h2><a href="${S[i].site}" target="_blank" rel="noreferrer">${E(S[i].name)}<i>${E(S[i].en)}</i></a></h2><p class="fu">${E(S[i].full)}</p><p class="hd"></p><p class="mt"></p><a class="go" href="${S[i].site}" target="_blank" rel="noreferrer">打開${sp(S[i].name)}${E(S[i].name)}</a><details hidden><summary>先看摘要</summary><div class="bd" tabindex="0"></div></details></div></article>`).join(''));
+$('steps').insertAdjacentHTML('beforeend',WALK.map(i=>`<article class="step site" data-k="${i}" id="s-${i}" style="--c:${HEX[i]}"><div class="panel"><p class="st"><i></i><b>讀取中</b><span></span></p><h2><a href="${S[i].site}" target="_blank" rel="noreferrer">${E(S[i].name)}<i>${E(S[i].en)}</i></a></h2><p class="fu">${E(S[i].full)}</p><p class="hd"></p><p class="mt"></p><a class="go" href="${S[i].site}" target="_blank" rel="noreferrer">打開${sp(S[i].name)}${E(S[i].name)}</a><details hidden><summary><span>先看摘要</span><span>收起摘要</span></summary><div class="bd" tabindex="0"></div></details></div></article>`).join(''));
 function fill(s){const r=R[s.id],b=$('s-'+s.id),q=x=>b.querySelector(x),n=days(r).reduce((a,v)=>a+v,0);b.classList.toggle('late',!!r.err||r.st[0]==='warn');
  q('.st b').textContent=label(r);q('.st span').textContent=r.err?s.cad:`${+r.date.slice(5,7)} 月 ${+r.date.slice(8)} 日，近 14 天更新 ${n} 次`;
  q('.hd').textContent=r.err?'讀不到這一站的索引。先按重新整理。還是不行，就直接打開原站看有沒有更新。':r.head||'這一期沒有標題';q('.hd').classList.toggle('long',(r.head||'').length>70);
@@ -30,7 +30,7 @@ async function brief(){try{const d=await J(BRIEF.site+'data/index.json'),e=(d.da
   const h=T(e.headline||''),k=h.search(/[：:]/),st=state(BRIEF,e.date),a=k>5&&k<30?h.slice(0,k):h,c=a.split('，');
   $('h1').innerHTML=(c.length===2?[c[0]+'，',c[1]+'。']:[a+(/[。！？]$/.test(a)?'':'。')]).map(x=>`<span>${E(x)}</span>`).join('');$('h1').style.fontSize=a.length>30?'clamp(26px,3.6vw,64px)':'';
   $('sub').textContent=a===h?'':h.slice(k+1)+'。';$('bdate').textContent=`（${+e.date.slice(5,7)} 月 ${+e.date.slice(8)} 日${st[0]==='ok'?'':'，'+st[1]}）`;
-  const v=tv(e.thermo),p=tv(((d.days||[])[1]||{}).thermo);if(v!=null){$('tv').textContent=v;$('tnote').textContent='市場溫度'+(p==null||p===v?'':`，前一期 ${p}`);TEMP=v;ob&&ob.temp(v)}
+  const v=tv(e.thermo),p=tv(((d.days||[])[1]||{}).thermo);if(v!=null){$('tv').textContent=v;$('tnote').textContent=`市場溫度，初光 ${+e.date.slice(5,7)} 月 ${+e.date.slice(8)} 日`+(p==null||p===v?'':`，前一期 ${p}`);TEMP=v;ob&&ob.temp(v)}
   $('js').innerHTML=(e.judgments||[]).map(j=>{const s=JST[j.status]||[j.status,''];return`<li class="${E(s[1])}"><span>${E(j.short)}</span><em>${E(s[0])}</em></li>`}).join('')||'<li><span>這一期沒有判斷</span></li>'}
  catch(x){$('h1').innerHTML='<span>晨報讀不到，</span><span>先看各站。</span>';$('sub').textContent=String(x&&x.message||x);$('js').innerHTML='<li><span>晨報的索引讀不到，請重新整理。</span></li>'}}
 /* ---- 軌道 ---- */
