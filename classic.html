@@ -176,7 +176,7 @@ ul.list b{display:block;font-size:13px;color:var(--mute)}
 <div class="wrap">
   <p><b>這一頁怎麼運作。</b>載入時去抓十二個站自己的索引檔（advisory／chart／podcast／research／equity／fear／gauge／horizon 是 <code>data/index.json</code>，convergence 的陣列鍵是 <code>issues</code> 不是 <code>days</code>，bubble 走的是根目錄的 <code>data.json</code>）。摘要欄位全部來自索引，當日全文檔一個都沒載。</p>
   <p><b>頁首是初光（市場重點晨報）。</b>讀 morning-brief 的 <code>data/index.json</code>，只取標題、市場溫度和五條判斷。晨報每天 09:00 後更新，09:00 前顯示「昨天的」是正常的。</p>
-  <p><b>地勢在台股收盤後更新。</b>週一到週五傍晚起排隊執行，常到深夜或隔天早上才完成，索引在 <code>data/public/index.json</code>。</p>
+  <p><b>地勢在隔天清晨更新。</b>證交所的開放資料約 05:20 換新，所以週二到週六 05:45 更新，索引在 <code>data/public/index.json</code>。</p>
   <p><b>測深只在交易日更新。</b>台北時間週二到週六 06:45 更新（美股收盤後），所以「落後」只算這五天：週日和週一顯示「最新」，更新日早上 06:45 前顯示「前一交易日」，都是正常的。</p>
   <p><b>每次抓都加時間戳。</b>GitHub Pages 的 CDN 會回舊檔——2026/8/25 實測：不加時間戳，chart 的索引回 08-21、bubble 回 08-17；加了才拿到真正的 08-24 與 08-25。</p>
   <p><b>抓不到會紅框寫明原因。</b>不靜默留白，因為「沒抓到」跟「那天本來就沒更新」是兩件事。</p>
@@ -373,7 +373,7 @@ var SYS=[
        meta:["警戒線亮 "+lit.length+" / "+(d.lines||6), "執法第 "+(d.stage||"—")+" 階（共 5 階）", bad>0?bad+" 個來源沿用舊值":"來源正常"].join(" · "), tags:lit,
        detail: sec("主要讀數（海空活動是近 28 日平均）",tb)+sec("定位干擾",'<div class="sk">'+(d.gps?"台灣周邊有 "+E(d.gps)+" 格受到干擾。":"台灣周邊沒有受到干擾的格子。")+"</div>")+(left!=null&&left>=0?sec("倒數",'<div class="sk">美中貿易休兵還有 '+left+" 天到期。</div>"):"")};
    }},
- { id:"pulse", name:"地勢｜台股成交地圖", cad:"週一到五收盤後", cadence:"weekday",
+ { id:"pulse", name:"地勢｜台股成交地圖", cad:"週二到六 05:45", cadence:"weekday",
    site:"https://gundamnboy.github.io/tw-pulse/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/tw-pulse/data/public/index.json");

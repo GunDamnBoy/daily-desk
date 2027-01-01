@@ -187,7 +187,7 @@ var SYS=[
        meta:["警戒線亮 "+lit.length+" / "+(d.lines||6), "執法第 "+(d.stage||"—")+" 階（共 5 階）", bad>0?bad+" 個來源沿用舊值":"來源正常"].join(" · "), tags:lit,
        detail: sec("主要讀數（海空活動是近 28 日平均）",tb)+sec("定位干擾",'<div class="sk">'+(d.gps?"台灣周邊有 "+E(d.gps)+" 格受到干擾。":"台灣周邊沒有受到干擾的格子。")+"</div>")+(left!=null&&left>=0?sec("倒數",'<div class="sk">美中貿易休兵還有 '+left+" 天到期。</div>"):"")};
    }},
- { id:"pulse", name:"地勢", en:"Relief", full:"台股成交地圖", cad:"週一到五收盤後", cadence:"weekday",
+ { id:"pulse", name:"地勢", en:"Relief", full:"台股成交地圖", cad:"週二到六 05:45", cadence:"weekday",
    site:"https://gundamnboy.github.io/tw-pulse/",
    load:async function(){
      var d=await J("https://gundamnboy.github.io/tw-pulse/data/public/index.json");
@@ -218,7 +218,7 @@ var SYS=[
 
 /* 門面與主畫面版共用：各站顏色、依更新時刻排的順序 */
 var HEX={advisory:'#4fb3e8',chart:'#ff7a1a',podcast:'#9b7cf0',bubble:'#ff8fab',convergence:'#ffd23f',research:'#17c284',equity:'#b8e04a',fear:'#ff4438',gauge:'#6f97ff',horizon:'#cfc4ea',pulse:'#fff6e4',tidemark:'#dfb584'};
-var WALK=['podcast','fear','advisory','equity','tidemark','horizon','bubble','chart','convergence','gauge','pulse','research'];
+var WALK=['podcast','pulse','fear','advisory','equity','tidemark','horizon','bubble','chart','convergence','gauge','research'];
 var BRIEF={id:"brief",name:"初光",en:"First Light",full:"市場重點晨報",cadence:"daily",site:"https://gundamnboy.github.io/morning-brief/"};
 var JST={up:["加強","up"],turn:["轉向","turn"],div:["背離","div"],new:["新增","new"],down:["減弱","down"]};
 var clamp=function(x){x=Number(x);return isNaN(x)?0:Math.max(0,Math.min(100,x));};
